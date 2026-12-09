@@ -14,9 +14,9 @@
 <style>
 :root{--bg:#ECEEEE;--ink:#3C4A52;--mid:#5F747A;--fog:#9DB0B4;--soft:#D5DCDD;--red:#B5342B;--wood:#A8845C;--ser:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;--san:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Heiti TC",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--san);font-size:16px;line-height:1.7}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body,var(--san));font-size:16px;line-height:var(--lh,1.7)}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-#app{max-width:520px;margin:0 auto;padding:16px 20px 120px}
+#app{zoom:var(--k,1);max-width:520px;margin:0 auto;padding:16px 20px 120px}
 h1,h2,h3{font-family:var(--ser);font-weight:700;margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -83,6 +83,9 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 .link{color:var(--ink);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
 .end{text-align:center;padding:60px 0}
 .end h2{font-size:24px}
+.gear{margin-left:auto;min-height:44px;min-width:44px;font-size:15px;font-weight:500;color:var(--mid)}
+.opt button.on{background:var(--ink);color:var(--bg)}
+.seg{display:flex;gap:8px;margin:8px 0 4px}.seg button{flex:1;min-height:48px;border:1px solid var(--mid);font-weight:500}.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
 .foot{font-size:14px;color:var(--mid);margin-top:30px}
 </style>
 </head>
@@ -91,7 +94,7 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v0.2　2026-12-09";
+var VER="v0.3　2026-12-09";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -219,6 +222,10 @@ function lg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catc
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var S={seen:lg("ws_seen",{}),last:lg("ws_last",null),log:lg("ws_log",[]),again:lg("ws_again",{})};
 function save(){sv("ws_seen",S.seen);sv("ws_last",S.last);sv("ws_log",S.log);sv("ws_again",S.again)}
+var ST=lg("ws_set",{});ST.k=ST.k||1;ST.f=ST.f||"san";ST.lh=ST.lh||1.7;ST.th=ST.th||"fog";ST.all=!!ST.all;
+var TH={fog:{},paper:{'--bg':'#F4EEE0','--ink':'#3A3A38','--mid':'#6B6A62','--fog':'#B8B2A0','--soft':'#E4DDC8'},dark:{'--bg':'#1F272B','--ink':'#E3E9EA','--mid':'#A9BCC1','--fog':'#5F747A','--soft':'#3C4A52','--red':'#D1584E','--wood':'#C9A878'}};
+function applySet(){var r=document.documentElement.style;['--bg','--ink','--mid','--fog','--soft','--red','--wood'].forEach(function(x){r.removeProperty(x)});var t=TH[ST.th]||{};for(var x in t)r.setProperty(x,t[x]);r.setProperty('--k',ST.k);r.setProperty('--lh',ST.lh);r.setProperty('--body',ST.f==='ser'?'var(--ser)':'var(--san)');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=ST.th==='dark'?'#1F272B':ST.th==='paper'?'#F4EEE0':'#3C4A52'}
+function setS(k,v){ST[k]=v;sv('ws_set',ST);applySet();render()}
 var tab="map",view={t:"home"};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -226,10 +233,10 @@ function nid(si,ni){return (si+1)+"-"+(ni+1)}
 function allIds(){var a=[];STN.forEach(function(s,i){s.nodes.forEach(function(n,j){a.push(nid(i,j))})});return a}
 function nextReady(from){var ids=allIds();var i=from?ids.indexOf(from)+1:0;for(;i<ids.length;i++)if(N[ids[i]])return ids[i];return null}
 function title(id){var p=id.split("-");return STN[p[0]-1].nodes[p[1]-1]}
-function go(t,x){tab=(t==="names"||t==="log")?t:"map";view=x||{t:t};render();window.scrollTo(0,0)}
+function go(t,x){tab=(t==="names"||t==="log"||t==="set")?t:"map";view=x||{t:t};render();window.scrollTo(0,0)}
 /* ===== 畫面 ===== */
 function nav(){$("nav").innerHTML=[["map","地圖"],["names","名相"],["log","紀錄"]].map(function(a){return '<button class="'+(tab===a[0]?"on":"")+'" onclick="go(\''+a[0]+'\')">'+a[1]+'</button>'}).join("")}
-function header(){return '<div class="top"><img src="icons/icon-192.png" alt=""><b>唯識自學站</b></div>'}
+function header(){return '<div class="top"><img src="icons/icon-192.png" alt=""><b>唯識自學站</b><button class="gear" onclick="go(\'set\')">設定</button></div>'}
 function cta(){
  var to=S.last&&N[S.last]?S.last:nextReady(null);
  if(!to)return "";
@@ -263,7 +270,7 @@ function stn(i){
  var s=STN[i];
  var h='<button class="back" onclick="go(\'map\')">‹ 地圖</button>';
  h+='<h1 style="font-size:30px;margin-top:6px">'+s.id+'　'+s.name+'</h1><div class="sub">'+s.sub+'</div>';
- if(s.id===3)h+='<div class="frame"><svg viewBox="0 0 300 70" width="100%" role="img" aria-label="五個方塊同在一個框內"><g>'+[0,1,2,3,4].map(function(k){return '<rect x="'+(24+k*54)+'" y="12" width="36" height="36" fill="'+(k>1?"#3C4A52":"#ECEEEE")+'" stroke="#3C4A52" stroke-width="2"/>'}).join("")+'</g><text x="150" y="66" font-size="13" text-anchor="middle" fill="#5F747A">同一念，五個一起生起</text></svg></div>';
+ if(s.id===3)h+='<div class="frame"><svg viewBox="0 0 300 70" width="100%" role="img" aria-label="五個方塊同在一個框內"><g>'+[0,1,2,3,4].map(function(k){return '<rect x="'+(24+k*54)+'" y="12" width="36" height="36" style="fill:'+(k>1?"var(--ink)":"var(--bg)")+';stroke:var(--ink);stroke-width:2"/>'}).join("")+'</g><text x="150" y="66" font-size="13" text-anchor="middle" style="fill:var(--mid)">同一念，五個一起生起</text></svg></div>';
  h+='<div style="margin-top:10px">';
  s.nodes.forEach(function(n,j){
   var id=nid(i,j),ok=!!N[id];
@@ -272,13 +279,13 @@ function stn(i){
  });
  return h+'</div>'+cta();
 }
-function lay(name,body,open){return '<div class="lay'+(open?" open":"")+'"><button onclick="this.parentNode.classList.toggle(\'open\')">'+name+'<span>⌄</span></button><div class="bd">'+body+'</div></div>'}
+function lay(name,body,open){return '<div class="lay'+((open||ST.all)?" open":"")+'"><button onclick="this.parentNode.classList.toggle(\'open\')">'+name+'<span>⌄</span></button><div class="bd">'+body+'</div></div>'}
 function origBlock(o){return '<div class="q">'+esc(o.t)+'</div><div class="cite">'+esc(o.c)+'<br>'+CB+'，'+esc(o.id)+'<br>標點依 CBETA<span class="wood">'+o.st+'</span></div>'}
 function fig(k){
  var L=["觸","作意","受","想","思"];
  var h='<div class="frame"><svg viewBox="0 0 300 84" width="100%" role="img" aria-label="同一念裡五個並列">';
- L.forEach(function(t,i){h+='<rect x="'+(18+i*54)+'" y="10" width="40" height="40" fill="'+(k==2&&i>1?"#3C4A52":"#ECEEEE")+'" stroke="#3C4A52" stroke-width="2"/><text x="'+(38+i*54)+'" y="36" font-size="14" text-anchor="middle" font-family="serif" font-weight="700" fill="'+(k==2&&i>1?"#ECEEEE":"#3C4A52")+'">'+t+'</text>'});
- return h+'<text x="150" y="74" font-size="13" text-anchor="middle" fill="#5F747A">同一念，五個並列一起生起（不是箭頭）</text></svg></div>';
+ L.forEach(function(t,i){h+='<rect x="'+(18+i*54)+'" y="10" width="40" height="40" style="fill:'+(k==2&&i>1?"var(--ink)":"var(--bg)")+';stroke:var(--ink);stroke-width:2"/><text x="'+(38+i*54)+'" y="36" font-size="14" text-anchor="middle" font-family="serif" font-weight="700" style="fill:'+(k==2&&i>1?"var(--bg)":"var(--ink)")+'">'+t+'</text>'});
+ return h+'<text x="150" y="74" font-size="13" text-anchor="middle" style="fill:var(--mid)">同一念，五個並列一起生起（不是箭頭）</text></svg></div>';
 }
 function node(id){
  var d=N[id],p=id.split("-"),i=p[0]-1;
@@ -290,7 +297,7 @@ function node(id){
  h+=lay("舉個例子",d.eg.map(function(e){return '<p>'+esc(e)+'</p>'}).join(""),true);
  h+=lay("再說白一點",'<p>'+esc(d.plain)+'</p><p class="plain">不是什麼：'+esc(d.not)+'</p>',true);
  h+='<div class="lay"><div style="padding:14px 0 0;font-size:14px;font-weight:700;color:var(--mid)">身邊一試（今天不做也可以）</div><p style="margin:6px 0">'+esc(d.act)+'</p>';
- if(d.opts)h+='<div class="opt">'+d.opts.map(function(o){return '<button onclick="this.parentNode.querySelectorAll(\'button\').forEach(function(b){b.style.background=\'\';b.style.color=\'\'});this.style.background=\'#3C4A52\';this.style.color=\'#ECEEEE\'">'+o+'</button>'}).join("")+'</div><div class="sub">這是身心的感覺，不是情緒名稱，也不是好壞對錯。平平也算：不是沒有受。</div>';
+ if(d.opts)h+='<div class="opt">'+d.opts.map(function(o){return '<button onclick="selOpt(this)">'+o+'</button>'}).join("")+'</div><div class="sub">這是身心的感覺，不是情緒名稱，也不是好壞對錯。平平也算：不是沒有受。</div>';
  h+='</div>';
  h+=lay("逐詞看（釋義）",'<dl>'+d.terms.map(function(t){return '<dt>'+esc(t[0])+'</dt><dd>'+esc(t[1])+'</dd>'}).join("")+'</dl>');
  h+=lay("放回地圖：對應與前後",d.map.map(function(e){return '<p>'+esc(e)+'</p>'}).join(""));
@@ -300,6 +307,7 @@ function node(id){
  h+=(nx?'<button class="btn" onclick="done(\''+id+'\',\''+nx+'\')">前往：'+esc(title(nx))+'</button>':'')+'<button class="btn2" onclick="done(\''+id+'\')">今天到這裡</button>';
  return h;
 }
+function selOpt(b){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
 function flip(){$("flip").style.display="none";$("ans").style.display="block"}
 function again(id){S.again[id]=Date.now();save();$("ans").innerHTML='<p>好，下次再出現。</p>'}
 function openNode(id){S.last=id;S.seen[id]=S.seen[id]||Date.now();save();go("node",{t:"node",id:id})}
@@ -328,13 +336,26 @@ function logv(){
 }
 function addlog(){var e={t:Date.now(),a:$("f1").value,b:$("f2").value,c:$("f3").value,d:$("f4").value,from:S.last?title(S.last):""};if(!(e.a||e.b||e.c||e.d))return;S.log.push(e);save();render()}
 function exp(){var b=new Blob([JSON.stringify({ver:VER,seen:S.seen,last:S.last,log:S.log,again:S.again},null,1)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="唯識自學站備份.json";a.click()}
+function seg(key,opts){return '<div class="seg">'+opts.map(function(o){return '<button class="'+(String(ST[key])===String(o[0])?"on":"")+'" onclick="setS(\''+key+'\','+(typeof o[0]==="number"?o[0]:(o[0]===true||o[0]===false?o[0]:"\'"+o[0]+"\'"))+')">'+o[1]+'</button>'}).join("")+'</div>'}
+function setv(){
+ var h=header().replace('<button class="gear" onclick="go(\'set\')">設定</button>','<button class="gear" onclick="go(\'map\')">完成</button>');
+ h+='<h2 style="font-size:24px;margin:8px 0">閱讀設定</h2>';
+ h+='<label>字級</label>'+seg("k",[[1,"標準"],[1.15,"大"],[1.3,"特大"]]);
+ h+='<label>內文字體</label>'+seg("f",[["san","黑體"],["ser","明體"]]);
+ h+='<label>行距</label>'+seg("lh",[[1.7,"標準"],[2,"寬"]]);
+ h+='<label>配色</label>'+seg("th",[["fog","霧青"],["paper","米紙"],["dark","深色"]]);
+ h+='<label>每一節的各層<small>全部展開：例子、再說白、逐詞、對應、原典一次攤開</small></label>'+seg("all",[[false,"收合，需要才點"],[true,"全部展開"]]);
+ h+='<div class="card" style="margin-top:20px"><div class="q">受，是心領納所緣境相的感覺。</div><p>預覽：這一行是內文，會依上面的設定改變。</p></div>';
+ h+='<p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
+ return h;
+}
 function render(){
  nav();var h="";
- if(tab==="names")h=names();else if(tab==="log")h=logv();
+ if(tab==="names")h=names();else if(tab==="log")h=logv();else if(tab==="set")h=setv();
  else if(view.t==="stn")h=stn(view.i);else if(view.t==="node")h=node(view.id);else if(view.t==="end")h=end(view.id);else h=home();
  $("app").innerHTML=h;
 }
-render();
+applySet();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
