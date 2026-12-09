@@ -34,8 +34,10 @@ nav button.on:after{content:"";position:absolute;top:-2px;left:50%;width:28px;ma
 .cta small{display:block;font-size:14px;color:var(--soft);font-weight:500}
 /* map */
 .map{position:relative;margin-top:12px}
-.stn{display:flex;align-items:center;min-height:76px;width:100%;text-align:left;position:relative}
+.stn{display:flex;align-items:center;min-height:68px;width:100%;text-align:left;position:relative}
 .stn .sq{width:30px;height:30px;flex:none;background:var(--bg);border:2px solid var(--mid);margin-right:16px;position:relative;z-index:1}
+.stn.off .sq{border-style:dashed;border-color:var(--fog)}
+.stn.off .nm{color:var(--mid)}
 .stn.done .sq{background:var(--ink);border-color:var(--ink)}
 .stn.cur .sq{width:44px;height:44px;margin-left:-7px;margin-right:13px;border:3px solid var(--ink)}
 .stn.cur .sq:after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--red)}
@@ -43,7 +45,7 @@ nav button.on:after{content:"";position:absolute;top:-2px;left:50%;width:28px;ma
 .stn .no{font-size:14px;color:var(--mid);font-weight:500;margin-right:6px;font-family:var(--san)}
 .stn .st{display:block;font-size:14px;color:var(--mid);font-weight:500;font-family:var(--san)}
 .line{position:absolute;left:14px;top:0;bottom:0;width:0;border-left:2px dashed var(--mid)}
-.reg{font-size:14px;color:var(--mid);font-weight:700;margin:18px 0 0;padding-left:46px;letter-spacing:.1em}
+.reg{font-size:14px;color:var(--mid);font-weight:700;margin:14px 0 0;padding-left:46px;letter-spacing:.1em}
 .tag{display:inline-block;border:1.5px solid var(--ink);font-size:14px;font-weight:700;padding:0 8px;margin-bottom:2px}
 .soon{font-size:14px;color:var(--mid);border:1px solid var(--fog);padding:0 6px;margin-left:6px;font-weight:500}
 /* nodes list */
@@ -94,7 +96,7 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v0.4　2026-12-09";
+var VER="v0.41　2026-12-09";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -245,8 +247,7 @@ function cta(){
 }
 function home(){
  var h=header();
- h+='<p class="sub" style="margin:0 0 6px">先看地圖，再一站一站走。每一節都是一個小段落，隨時可以停。</p>';
- var regs={},last="";
+ var last="";
  h+='<div class="map"><div class="line"></div>';
  STN.forEach(function(s,i){
   if(s.reg!==last){h+='<div class="reg">'+s.reg+'</div>';last=s.reg}
@@ -254,15 +255,16 @@ function home(){
   var done=ids.some(function(x){return S.seen[x]});
   var cur=S.last&&S.last.split("-")[0]==s.id;
   var ready=ids.some(function(x){return N[x]});
-  h+='<button class="stn '+(cur?"cur":done?"done":"")+'" onclick="go(\'stn\',{t:\'stn\',i:'+i+'})">';
+  h+='<button class="stn '+(cur?"cur":done?"done":"")+(ready?"":" off")+'" '+(ready?'onclick="go(\'stn\',{t:\'stn\',i:'+i+'})"':'onclick="go(\'stn\',{t:\'stn\',i:'+i+'})"')+'>';
   h+='<span class="sq"></span><span>';
   if(cur)h+='<span class="tag">上次停在這裡</span><br>';
   h+='<span class="nm"><span class="no">'+s.id+'</span>'+s.name+'</span>';
-  h+='<span class="st">'+s.sub+(ready?'':'<span class="soon">備料中</span>')+'</span></span></button>';
+  h+='<span class="st">'+s.sub+'</span></span></button>';
  });
  h+='</div>';
- h+='<p class="sub" style="margin-top:30px">第二輪（再回頭看）：種子、三性、轉識成智。第一輪之後再開。</p>';
- h+='<p class="foot">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA，標「待人工核」者尚未對過原頁。'+VER+'</p>';
+ h+='<p class="sub" style="margin:26px 0 0">實線方塊：已開放。虛線方塊：備料中。</p>';
+ h+='<p class="sub" style="margin:6px 0 0">第二輪「再回頭看」（種子、三性、轉識成智）：第一輪之後再開。</p>';
+ h+='<p class="foot">'+VER+'</p>';
  return h+cta();
 }
 function stn(i){
@@ -270,6 +272,7 @@ function stn(i){
  var h='<button class="back" onclick="go(\'map\')">‹ 地圖</button>';
  h+='<h1 style="font-size:30px;margin-top:6px">'+s.id+'　'+s.name+'</h1><div class="sub">'+s.sub+'</div>';
  if(s.id===3)h+='<div class="frame"><svg viewBox="0 0 300 70" width="100%" role="img" aria-label="五個方塊同在一個框內"><g>'+[0,1,2,3,4].map(function(k){return '<rect x="'+(24+k*54)+'" y="12" width="36" height="36" style="fill:'+(k>1?"var(--ink)":"var(--bg)")+';stroke:var(--ink);stroke-width:2"/>'}).join("")+'</g><text x="150" y="66" font-size="13" text-anchor="middle" style="fill:var(--mid)">同一念，五個一起生起</text></svg></div>';
+ if(!s.nodes.some(function(_,j){return N[nid(i,j)]}))h+='<p class="note">這一站還在備料中，寫好、審過原典才會開放。</p>';
  h+='<div style="margin-top:10px">';
  s.nodes.forEach(function(n,j){
   var id=nid(i,j),ok=!!N[id];
@@ -345,7 +348,7 @@ function setv(){
  h+='<label>配色</label>'+seg("th",[["fog","霧青"],["paper","米紙"],["dark","深色"]]);
  h+='<label>每一節的各層<small>全部展開：例子、再說白、逐詞、對應、原典一次攤開</small></label>'+seg("all",[[false,"收合，需要才點"],[true,"全部展開"]]);
  h+='<div class="card" style="margin-top:20px"><div class="q">受，是心領納所緣境相的感覺。</div><p>預覽：這一行是內文，會依上面的設定改變。</p></div>';
- h+='<p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
+ h+='<div class="note">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA；標「待人工核」者尚未核對。</div><p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
  return h;
 }
 function render(){
