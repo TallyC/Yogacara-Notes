@@ -97,7 +97,7 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v1.2　2026-12-10";
+var VER="v1.2.1　2026-12-10";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -109,7 +109,7 @@ var STN=[
 {id:8,name:"不定",sub:"四個",reg:"心所",nodes:["悔・眠・尋・伺"]},
 {id:9,name:"其餘三類",sub:"色法・不相應行・無為",reg:"其餘",nodes:["色法","不相應行與無為","百法合圖・二無我"]}
 ];
-var CB="CBETA 2025.R1";
+var CB="CBETA 2026.R2";
 var OK="已核（CBETA 逐行）";
 var N={
 "3-1":{
@@ -690,7 +690,7 @@ function setv(){
  h+='<label>配色</label>'+seg("th",[["fog","霧青"],["paper","米紙"],["dark","深色"]]);
  h+='<label>每一節的各層<small>全部展開：例子、再說白、逐詞、對應、原典一次攤開</small></label>'+seg("all",[[false,"收合，需要才點"],[true,"全部展開"]]);
  h+='<div class="card" style="margin-top:20px"><div class="q">受，是心領納所緣境相的感覺。</div><p>預覽：這一行是內文，會依上面的設定改變。</p></div>';
- h+='<div class="note">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA；標「待人工核」者尚未核對。</div><div class="note">本站引用之佛典原文取自 CBETA 電子佛典集成（cbeta.org），依 CC BY-NC-SA 4.0 授權，內容未改動，僅供非營利個人學習；標點依 CBETA（授權待核）。《成唯識論》為護法等菩薩造、玄奘譯；《大乘百法明門論》為天親菩薩造、玄奘譯。站內白話解說、圖示與練習為站主自撰，AI 協助整理，請自行判斷，非原典，如有出入以原典為準。授權條款：creativecommons.org/licenses/by-nc-sa/4.0/</div><p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
+ h+='<div class="note">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA；標「待人工核」者尚未核對。</div><div class="note">本站引用之佛典原文取自 CBETA 電子佛典集成（cbeta.org），依 CC BY-NC-SA 4.0 授權，內容未改動，僅供非營利個人學習；版本：CBETA 2026.R2；標點依 CBETA（授權待核）。《成唯識論》為護法等菩薩造、玄奘譯；《大乘百法明門論》為天親菩薩造、玄奘譯。站內白話解說、圖示與練習為站主自撰，AI 協助整理，請自行判斷，非原典，如有出入以原典為準。授權條款：creativecommons.org/licenses/by-nc-sa/4.0/</div><p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
  return h;
 }
 function render(){
