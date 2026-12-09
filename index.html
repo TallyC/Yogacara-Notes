@@ -90,9 +90,6 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 .opt button.on{background:var(--ink);color:var(--bg)}
 .seg{display:flex;gap:8px;margin:8px 0 4px}.seg button{flex:1;min-height:48px;border:1px solid var(--mid);font-weight:500}.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
 .foot{font-size:14px;color:var(--mid);margin-top:30px}
-ruby{ruby-align:center}rt{font-family:var(--san);font-size:max(.5em,12px);line-height:1.1;font-weight:400;color:var(--ink);letter-spacing:0}
-.zyed{margin:14px 0}.zyed summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
-.zyr{display:flex;gap:10px;align-items:center;min-height:44px}.zyr b{width:5.5em;font-family:var(--ser);flex:none}.zyr input{flex:1;min-width:0;font-size:16px;min-height:40px;border:1px solid var(--fog);background:transparent;color:var(--ink);padding:4px 8px;font-family:var(--san)}
 </style>
 </head>
 <body>
@@ -100,7 +97,7 @@ ruby{ruby-align:center}rt{font-family:var(--san);font-size:max(.5em,12px);line-h
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v1.3　2026-12-10";
+var VER="v1.2　2026-12-10";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -555,38 +552,10 @@ function lg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catc
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var S={seen:lg("ws_seen",{}),last:lg("ws_last",null),log:lg("ws_log",[]),again:lg("ws_again",{})};
 function save(){sv("ws_seen",S.seen);sv("ws_last",S.last);sv("ws_log",S.log);sv("ws_again",S.again)}
-var ST=lg("ws_set",{});ST.k=ST.k||1;ST.f=ST.f||"san";ST.lh=ST.lh||1.7;ST.th=ST.th||"fog";ST.all=!!ST.all;ST.zy=ST.zy===undefined?true:!!ST.zy;
+var ST=lg("ws_set",{});ST.k=ST.k||1;ST.f=ST.f||"san";ST.lh=ST.lh||1.7;ST.th=ST.th||"fog";ST.all=!!ST.all;
 var TH={fog:{},paper:{'--bg':'#F4EEE0','--ink':'#3A3A38','--mid':'#6B6A62','--fog':'#B8B2A0','--soft':'#E4DDC8'},dark:{'--bg':'#1F272B','--ink':'#E3E9EA','--mid':'#A9BCC1','--fog':'#5F747A','--soft':'#3C4A52','--red':'#D1584E','--wood':'#C9A878'}};
-function applySet(){var r=document.documentElement.style;['--bg','--ink','--mid','--fog','--soft','--red','--wood'].forEach(function(x){r.removeProperty(x)});var t=TH[ST.th]||{};for(var x in t)r.setProperty(x,t[x]);r.setProperty('--k',ST.k);r.setProperty('--lh',ST.zy?Math.max(ST.lh,2.1):ST.lh);r.setProperty('--body',ST.f==='ser'?'var(--ser)':'var(--san)');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=ST.th==='dark'?'#1F272B':ST.th==='paper'?'#F4EEE0':'#3C4A52'}
+function applySet(){var r=document.documentElement.style;['--bg','--ink','--mid','--fog','--soft','--red','--wood'].forEach(function(x){r.removeProperty(x)});var t=TH[ST.th]||{};for(var x in t)r.setProperty(x,t[x]);r.setProperty('--k',ST.k);r.setProperty('--lh',ST.lh);r.setProperty('--body',ST.f==='ser'?'var(--ser)':'var(--san)');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=ST.th==='dark'?'#1F272B':ST.th==='paper'?'#F4EEE0':'#3C4A52'}
 function setS(k,v){ST[k]=v;sv('ws_set',ST);applySet();render()}
-
-var ZY={"阿賴耶識": "ㄚ ㄌㄞˋ ㄧㄝˊ ㄕˋ", "阿賴耶": "ㄚ ㄌㄞˋ ㄧㄝˊ", "末那識": "ㄇㄛˋ ㄋㄚˋ ㄕˋ", "末那": "ㄇㄛˋ ㄋㄚˋ", "補特伽羅": "ㄅㄨˇ ㄊㄜˋ ㄑㄧㄝˊ ㄌㄨㄛˊ", "不放逸": "ㄅㄨˋ ㄈㄤˋ ㄧˋ", "放逸": "ㄈㄤˋ ㄧˋ", "慚愧": "ㄘㄢˊ ㄎㄨㄟˋ", "慚": "ㄘㄢˊ", "愧": "ㄎㄨㄟˋ", "勝解": "ㄕㄥˋ ㄐㄧㄝˇ", "惡作": "ㄜˋ ㄗㄨㄛˋ", "惡見": "ㄜˋ ㄐㄧㄢˋ", "尋伺": "ㄒㄩㄣˊ ㄙˋ", "尋": "ㄒㄩㄣˊ", "伺": "ㄙˋ", "相應": "ㄒㄧㄤ ㄧㄥˋ", "熏習": "ㄒㄩㄣ ㄒㄧˊ", "熏": "ㄒㄩㄣ", "種子": "ㄓㄨㄥˇ ㄗˇ", "所緣": "ㄙㄨㄛˇ ㄩㄢˊ", "所藏": "ㄙㄨㄛˇ ㄗㄤˋ", "能藏": "ㄋㄥˊ ㄘㄤˊ", "輕安": "ㄑㄧㄥ ㄢ", "掉舉": "ㄉㄧㄠˋ ㄐㄩˇ", "惛沈": "ㄏㄨㄣ ㄔㄣˊ", "諂": "ㄔㄢˇ", "憍": "ㄐㄧㄠ", "慳": "ㄑㄧㄢ", "誑": "ㄎㄨㄤˋ", "覆": "ㄈㄨˋ", "識": "ㄕˋ", "瞋": "ㄔㄣ", "癡": "ㄔ", "煩惱": "ㄈㄢˊ ㄋㄠˇ", "忿": "ㄈㄣˋ", "嫉": "ㄐㄧˊ", "麁": "ㄘㄨ", "心所": "ㄒㄧㄣ ㄙㄨㄛˇ", "遍行": "ㄅㄧㄢˋ ㄒㄧㄥˊ", "別境": "ㄅㄧㄝˊ ㄐㄧㄥˋ", "無記": "ㄨˊ ㄐㄧˋ", "依他起": "ㄧ ㄊㄚ ㄑㄧˇ", "遍計所執": "ㄅㄧㄢˋ ㄐㄧˋ ㄙㄨㄛˇ ㄓˊ", "圓成實": "ㄩㄢˊ ㄔㄥˊ ㄕˊ", "轉依": "ㄓㄨㄢˇ ㄧ", "異熟": "ㄧˋ ㄕㄨˊ", "恆審思量": "ㄏㄥˊ ㄕㄣˇ ㄙ ㄌㄧㄤˊ", "思量": "ㄙ ㄌㄧㄤˊ", "不正知": "ㄅㄨˋ ㄓㄥˋ ㄓ", "懈怠": "ㄒㄧㄝˋ ㄉㄞˋ", "色法": "ㄙㄜˋ ㄈㄚˇ"};
-var ZO=lg("ws_zy",{});
-function zyOf(k){return ZO[k]!==undefined&&ZO[k]!==""?ZO[k]:ZY[k]}
-var ZR=null;
-function zyRe(){var ks=Object.keys(ZY).sort(function(a,b){return b.length-a.length});ZR=new RegExp(ks.join("|"),"g")}
-function zyApply(){
- if(!ST.zy)return; if(!ZR)zyRe();
- var root=document.getElementById("app"),nodes=[];
- var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
- while(w.nextNode()){var n=w.currentNode;if(!n.nodeValue.trim())continue;var bad=false;
-  for(var e=n.parentNode;e&&e!==root;e=e.parentNode){var g=e.nodeName.toLowerCase();if(g==="textarea"||g==="svg"||g==="ruby"||g==="input"||g==="select"||g==="option"||g==="script"||e.classList&&e.classList.contains("zyed")){bad=true;break}}
-  if(!bad){ZR.lastIndex=0;if(ZR.test(n.nodeValue))nodes.push(n)}}
- nodes.forEach(function(n){
-  var s=n.nodeValue,f=document.createDocumentFragment(),last=0,m;ZR.lastIndex=0;
-  while((m=ZR.exec(s))){
-   if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));
-   var r=document.createElement("ruby"),py=zyOf(m[0]).split(/\s+/),ch=m[0].split("");if(py.length===ch.length){ch.forEach(function(c,i){r.appendChild(document.createTextNode(c));var q=document.createElement("rt");q.textContent=py[i];r.appendChild(q)})}else{r.appendChild(document.createTextNode(m[0]));var rt=document.createElement("rt");rt.textContent=py.join(" ");r.appendChild(rt)}f.appendChild(r);last=m.index+m[0].length}
-  if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));
-  n.parentNode.replaceChild(f,n)})
-}
-function zyset(k,v){v=v.trim();if(v===ZY[k]||v==="")delete ZO[k];else ZO[k]=v;sv("ws_zy",ZO)}
-function zyreset(){ZO={};sv("ws_zy",ZO);render()}
-function zyed(){
- var h='<details class="zyed"><summary>修改注音（錯了可以自己改）</summary><div class="note">注音依《重編國語辭典》與佛典讀法整理，尚未經你逐字確認。改完離開設定頁後生效；清空欄位會回到預設。</div>';
- Object.keys(ZY).forEach(function(k){h+='<div class="zyr"><b>'+k+'</b><input type="text" value="'+zyOf(k)+'" oninput="zyset(\''+k+'\',this.value)" aria-label="'+k+'的注音"></div>'});
- return h+'<button class="btn2" onclick="zyreset()">全部還原預設</button></details>'
-}
 var tab="map",view={t:"home"};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -696,7 +665,7 @@ function names(){
  return h;
 }
 function nl(q){var L=NAMES.slice().sort(function(a,b){var x=a[2].split('-'),y=b[2].split('-');return (x[0]-y[0])||(x[1]-y[1])});var last='';return L.filter(function(n){return !q||n[0].indexOf(q)>=0||n[1].indexOf(q)>=0}).map(function(n){var st=n[2].split('-')[0];var hd='';if(st!==last){last=st;hd='<h3 style="font-size:17px;margin:22px 0 2px;color:var(--mid)">'+st+'　'+STN[st-1].name+'</h3>'}return hd+'<div class="entry"><b>'+n[0]+'</b>　<button class="link" onclick="peek(\''+n[2]+'\')">'+n[2]+' '+esc(title(n[2]))+' ›</button><br>'+esc(n[1])+'</div>'}).join("")||'<p class="sub">沒有符合的詞。</p>'}
-function filt(){$("lst").innerHTML=nl($("q").value.trim());zyApply()}
+function filt(){$("lst").innerHTML=nl($("q").value.trim())}
 function logv(){
  var h=header()+'<h2 style="font-size:24px;margin:8px 0">紀錄</h2>';
  h+='<div class="note">四欄只是整理的順序，心所並非一個接一個出現。這不是診斷自己，也不是功課。可以留白。</div>';
@@ -710,7 +679,7 @@ function logv(){
  return h;
 }
 function addlog(){var e={t:Date.now(),a:$("f1").value,b:$("f2").value,c:$("f3").value,d:$("f4").value,from:S.last?title(S.last):""};if(!(e.a||e.b||e.c||e.d))return;S.log.push(e);save();render()}
-function exp(){var b=new Blob([JSON.stringify({ver:VER,zy:ZO,seen:S.seen,last:S.last,log:S.log,again:S.again},null,1)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="唯識自學站備份.json";a.click()}
+function exp(){var b=new Blob([JSON.stringify({ver:VER,seen:S.seen,last:S.last,log:S.log,again:S.again},null,1)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="唯識自學站備份.json";a.click()}
 function seg(key,opts){return '<div class="seg">'+opts.map(function(o){return '<button class="'+(String(ST[key])===String(o[0])?"on":"")+'" onclick="setS(\''+key+'\','+(typeof o[0]==="number"?o[0]:(o[0]===true||o[0]===false?o[0]:"\'"+o[0]+"\'"))+')">'+o[1]+'</button>'}).join("")+'</div>'}
 function setv(){
  var h=header().replace('<button class="gear" onclick="go(\'set\')">設定</button>','<button class="gear" onclick="go(\'map\')">完成</button>');
@@ -718,10 +687,8 @@ function setv(){
  h+='<label>字級</label>'+seg("k",[[1,"標準"],[1.15,"大"],[1.3,"特大"]]);
  h+='<label>內文字體</label>'+seg("f",[["san","黑體"],["ser","明體"]]);
  h+='<label>行距</label>'+seg("lh",[[1.7,"標準"],[2,"寬"]]);
- h+='<label>注音<small>經名、名相上方標注音</small></label>'+seg("zy",[[true,"顯示"],[false,"關閉"]]);
  h+='<label>配色</label>'+seg("th",[["fog","霧青"],["paper","米紙"],["dark","深色"]]);
  h+='<label>每一節的各層<small>全部展開：例子、再說白、逐詞、對應、原典一次攤開</small></label>'+seg("all",[[false,"收合，需要才點"],[true,"全部展開"]]);
- h+=zyed();
  h+='<div class="card" style="margin-top:20px"><div class="q">受，是心領納所緣境相的感覺。</div><p>預覽：這一行是內文，會依上面的設定改變。</p></div>';
  h+='<div class="note">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA；標「待人工核」者尚未核對。</div><div class="note">本站引用之佛典原文取自 CBETA 電子佛典集成（cbeta.org），依 CC BY-NC-SA 4.0 授權，內容未改動，僅供非營利個人學習；標點依 CBETA（授權待核）。《成唯識論》為護法等菩薩造、玄奘譯；《大乘百法明門論》為天親菩薩造、玄奘譯。站內白話解說、圖示與練習為站主自撰，AI 協助整理，請自行判斷，非原典，如有出入以原典為準。授權條款：creativecommons.org/licenses/by-nc-sa/4.0/</div><p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
  return h;
@@ -730,7 +697,7 @@ function render(){
  nav();var h="";
  if(tab==="names")h=names();else if(tab==="log")h=logv();else if(tab==="set")h=setv();
  else if(view.t==="stn")h=stn(view.i);else if(view.t==="node")h=node(view.id);else if(view.t==="end")h=end(view.id);else h=home();
- $("app").innerHTML=h;zyApply();
+ $("app").innerHTML=h;
 }
 applySet();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){});
