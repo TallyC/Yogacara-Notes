@@ -97,7 +97,7 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v1.1　2026-12-09";
+var VER="v1.2　2026-12-10";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -671,10 +671,10 @@ function logv(){
  h+='<div class="note">四欄只是整理的順序，心所並非一個接一個出現。這不是診斷自己，也不是功課。可以留白。</div>';
  h+='<label>事<small>只寫事實：發生了什麼</small></label><textarea id="f1"></textarea>';
  h+='<label>身體與心裡的感受<small>舒服、不舒服，還是都不是</small></label><textarea id="f2"></textarea>';
- h+='<label>加上去的話<small>近於想、思，不必對號</small></label><textarea id="f3"></textarea>';
+ h+='<label>腦中冒出的話<small>近於想，不必對號</small></label><textarea id="f3"></textarea>';
  h+='<label>當時做了什麼<small>可空</small></label><textarea id="f4"></textarea>';
  h+='<button class="btn" onclick="addlog()">存下這一念</button>';
- h+='<div style="margin-top:24px">'+S.log.slice().reverse().map(function(e){return '<div class="entry"><span class="sub">'+new Date(e.t).toLocaleString("zh-TW")+(e.from?'　來自：'+esc(e.from):'')+'</span>'+[e.a,e.b,e.c,e.d].map(function(x,i){return x?'<div><span class="sub">'+["事","感受","加上去的話","做了什麼"][i]+'：</span>'+esc(x)+'</div>':''}).join("")+'</div>'}).join("")+'</div>';
+ h+='<div style="margin-top:24px">'+S.log.slice().reverse().map(function(e){return '<div class="entry"><span class="sub">'+new Date(e.t).toLocaleString("zh-TW")+(e.from?'　來自：'+esc(e.from):'')+'</span>'+[e.a,e.b,e.c,e.d].map(function(x,i){return x?'<div><span class="sub">'+["事","感受","腦中冒出的話","做了什麼"][i]+'：</span>'+esc(x)+'</div>':''}).join("")+'</div>'}).join("")+'</div>';
  h+='<button class="btn2" onclick="exp()">匯出備份</button><div class="note">備份內含：來過、停點、一念記錄。資料只存在這個瀏覽器；iPhone 的 Safari 與「加入主畫面」是兩份儲存，請固定用主畫面版，並定期匯出。</div>';
  return h;
 }
@@ -690,7 +690,7 @@ function setv(){
  h+='<label>配色</label>'+seg("th",[["fog","霧青"],["paper","米紙"],["dark","深色"]]);
  h+='<label>每一節的各層<small>全部展開：例子、再說白、逐詞、對應、原典一次攤開</small></label>'+seg("all",[[false,"收合，需要才點"],[true,"全部展開"]]);
  h+='<div class="card" style="margin-top:20px"><div class="q">受，是心領納所緣境相的感覺。</div><p>預覽：這一行是內文，會依上面的設定改變。</p></div>';
- h+='<div class="note">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA；標「待人工核」者尚未核對。</div><p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
+ h+='<div class="note">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA；標「待人工核」者尚未核對。</div><div class="note">本站引用之佛典原文取自 CBETA 電子佛典集成（cbeta.org），依 CC BY-NC-SA 4.0 授權，內容未改動，僅供非營利個人學習；標點依 CBETA（授權待核）。《成唯識論》為護法等菩薩造、玄奘譯；《大乘百法明門論》為天親菩薩造、玄奘譯。站內白話解說、圖示與練習為站主自撰，AI 協助整理，請自行判斷，非原典，如有出入以原典為準。授權條款：creativecommons.org/licenses/by-nc-sa/4.0/</div><p class="foot">設定只存在這個瀏覽器。'+VER+'</p>';
  return h;
 }
 function render(){
