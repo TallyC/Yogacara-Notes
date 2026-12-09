@@ -25,11 +25,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .back{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500}
 .sub{font-size:14px;color:var(--mid)}
 .note{font-size:14px;color:var(--mid);border-left:3px solid var(--wood);padding:2px 0 2px 10px;margin:10px 0}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--wood);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav{z-index:60;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--wood);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;min-height:52px;font-size:15px;font-weight:500;color:var(--mid);position:relative}
 nav button.on{font-weight:700;color:var(--ink)}
 nav button.on:after{content:"";position:absolute;top:-2px;left:50%;width:28px;margin-left:-14px;height:3px;background:var(--ink)}
-.cta{position:fixed;left:0;right:0;bottom:calc(53px + env(safe-area-inset-bottom));padding:0 20px;pointer-events:none}
+.cta{position:fixed;left:0;right:0;bottom:calc(53px + env(safe-area-inset-bottom));padding:0 20px;pointer-events:none;z-index:50}
 .cta button{pointer-events:auto;display:block;width:100%;max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);text-align:left;padding:10px 16px;min-height:56px;font-weight:700;font-size:17px}
 .cta small{display:block;font-size:14px;color:var(--soft);font-weight:500}
 /* map */
@@ -94,7 +94,7 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v0.3　2026-12-09";
+var VER="v0.31　2026-12-09";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -241,8 +241,7 @@ function cta(){
  var to=S.last&&N[S.last]?S.last:nextReady(null);
  if(!to)return "";
  var first=!Object.keys(S.seen).length;
- var lab=first?"從頭開始":"回到："+title(to);
- return '<div class="cta"><button onclick="openNode(\''+to+'\')"><small>'+(first?"第一次，先看第一節":("上次停在 "+to))+'</small>'+(first?"從頭開始：慢一念（尚備料中，先到 3-1）":"回到："+esc(title(to)))+'</button></div>';
+ return '<div class="cta"><button onclick="openNode(\''+to+'\')"><small>'+(first?"第一次，從這裡開始":"上次停在 "+to)+'</small>'+(first?"開始："+esc(title(to)):"回到："+esc(title(to)))+'</button></div>';
 }
 function home(){
  var h=header();
