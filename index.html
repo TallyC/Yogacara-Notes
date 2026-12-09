@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>唯識自學站</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#3C4A52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="唯識">
+<style>
+:root{--bg:#ECEEEE;--ink:#3C4A52;--mid:#5F747A;--fog:#9DB0B4;--soft:#D5DCDD;--red:#B5342B;--wood:#A8845C;--ser:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;--san:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Heiti TC",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--san);font-size:16px;line-height:1.7}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+#app{max-width:520px;margin:0 auto;padding:16px 20px 120px}
+h1,h2,h3{font-family:var(--ser);font-weight:700;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top img{width:28px;height:28px}
+.top b{font-family:var(--ser);font-size:19px}
+.back{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500}
+.sub{font-size:14px;color:var(--mid)}
+.note{font-size:14px;color:var(--mid);border-left:3px solid var(--wood);padding:2px 0 2px 10px;margin:10px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--wood);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:52px;font-size:15px;font-weight:500;color:var(--mid);position:relative}
+nav button.on{font-weight:700;color:var(--ink)}
+nav button.on:after{content:"";position:absolute;top:-2px;left:50%;width:28px;margin-left:-14px;height:3px;background:var(--ink)}
+.cta{position:fixed;left:0;right:0;bottom:calc(53px + env(safe-area-inset-bottom));padding:0 20px;pointer-events:none}
+.cta button{pointer-events:auto;display:block;width:100%;max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);text-align:left;padding:10px 16px;min-height:56px;font-weight:700;font-size:17px}
+.cta small{display:block;font-size:14px;color:var(--soft);font-weight:500}
+/* map */
+.map{position:relative;margin-top:12px}
+.stn{display:flex;align-items:center;min-height:76px;width:100%;text-align:left;position:relative}
+.stn .sq{width:30px;height:30px;flex:none;background:var(--bg);border:2px solid var(--mid);margin-right:16px;position:relative;z-index:1}
+.stn.done .sq{background:var(--ink);border-color:var(--ink)}
+.stn.cur .sq{width:44px;height:44px;margin-left:-7px;margin-right:13px;border:3px solid var(--ink)}
+.stn.cur .sq:after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--red)}
+.stn .nm{font-family:var(--ser);font-weight:700;font-size:20px}
+.stn .no{font-size:14px;color:var(--mid);font-weight:500;margin-right:6px;font-family:var(--san)}
+.stn .st{display:block;font-size:14px;color:var(--mid);font-weight:500;font-family:var(--san)}
+.line{position:absolute;left:14px;top:0;bottom:0;width:0;border-left:2px dashed var(--mid)}
+.reg{font-size:14px;color:var(--mid);font-weight:700;margin:18px 0 0;padding-left:46px;letter-spacing:.1em}
+.tag{display:inline-block;border:1.5px solid var(--ink);font-size:14px;font-weight:700;padding:0 8px;margin-bottom:2px}
+.soon{font-size:14px;color:var(--mid);border:1px solid var(--fog);padding:0 6px;margin-left:6px;font-weight:500}
+/* nodes list */
+.row{display:flex;align-items:center;min-height:76px;width:100%;text-align:left}
+.row .sq{width:26px;height:26px;margin-right:18px;border:2px solid var(--mid);background:var(--bg);flex:none}
+.row.done .sq{background:var(--ink);border-color:var(--ink)}
+.row.cur .sq{border-color:var(--ink);border-width:3px;position:relative}
+.row.cur .sq:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--red)}
+.row.off{opacity:1;color:var(--mid)}
+.row .nm{font-family:var(--ser);font-weight:700;font-size:20px}
+.frame{border:2px solid var(--fog);padding:12px;margin:12px 0}
+/* node page */
+.one{border-left:3px solid var(--ink);padding-left:14px;margin:14px 0;font-family:var(--ser);font-size:22px;line-height:1.6;font-weight:600}
+.lay{border-top:1.5px solid var(--fog)}
+.lay>button{width:100%;min-height:52px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px}
+.lay>button span{color:var(--mid);font-size:22px}
+.lay .bd{padding:0 0 16px;display:none}
+.lay.open .bd{display:block}
+.lay h4{margin:14px 0 4px;font-size:15px;color:var(--mid)}
+dl{margin:0}dt{font-family:var(--ser);font-weight:700;margin-top:10px}dd{margin:0;color:var(--ink)}
+.q{font-family:var(--ser);font-size:18px;line-height:1.8;border-left:3px solid var(--ink);padding-left:12px;margin:8px 0}
+.cite{font-size:14px;color:var(--mid);line-height:1.6}
+.wood{display:inline-block;border:1.5px solid var(--wood);color:#7a5c36;font-size:14px;padding:0 8px;margin-left:4px}
+.plain{color:var(--mid);font-size:16px}
+.card{border:2px solid var(--fog);padding:14px;margin:8px 0}
+.btn{display:block;width:100%;min-height:52px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;text-align:center;margin-top:16px}
+.btn2{display:block;width:100%;min-height:52px;border:2px solid var(--ink);font-weight:700;font-size:17px;text-align:center;margin-top:10px}
+.opt{display:flex;gap:8px;margin:8px 0}
+.opt button{flex:1;min-height:48px;border:1px solid var(--mid);font-family:var(--ser);font-weight:700;font-size:16px}
+textarea{width:100%;min-height:84px;border:1px solid var(--mid);background:var(--bg);font:inherit;padding:8px;color:var(--ink)}
+textarea:focus{outline:2px solid var(--ink)}
+label{display:block;font-weight:700;margin-top:14px}
+label small{display:block;font-weight:500;color:var(--mid);font-size:14px}
+input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);background:var(--bg);font:inherit;padding:0 10px;color:var(--ink)}
+.entry{border-bottom:1px solid var(--fog);padding:12px 0}
+.entry b{font-family:var(--ser);font-size:20px}
+.link{color:var(--ink);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.end{text-align:center;padding:60px 0}
+.end h2{font-size:24px}
+.foot{font-size:14px;color:var(--mid);margin-top:30px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+/* ===== 資料 ===== */
+var VER="v0.1　2026-12-09";
+var STN=[
+{id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
+{id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
+{id:3,name:"遍行",sub:"同時相應的五個心所",reg:"心所",nodes:["心所相應","觸與作意","受","想與思"]},
+{id:4,name:"別境",sub:"五個",reg:"心所",nodes:["欲與勝解","念","定","慧"]},
+{id:5,name:"善",sub:"十一個",reg:"心所",nodes:["信","慚與愧","三善根","精進與輕安","不放逸等三"]},
+{id:6,name:"煩惱",sub:"根本煩惱與隨煩惱",reg:"心所",nodes:["貪瞋癡","慢","疑","惡見"]},
+{id:7,name:"隨煩惱",sub:"二十個",reg:"心所",nodes:["忿恨惱覆","誑諂害憍嫉慳","小隨．中隨．大隨","障定慧"]},
+{id:8,name:"不定",sub:"四個",reg:"心所",nodes:["悔眠尋伺"]},
+{id:9,name:"其餘三類",sub:"色法・不相應行・無為",reg:"其餘",nodes:["色法","不相應行與無為","百法合圖"]}
+];
+var CB="CBETA 2025.R1";
+var N={ /* 已備料的節（只有這些能點進去） */
+"3-1":{
+ one:"心王一生起，心所就同時一起生起，緣同一個對象。",
+ plain:"心像在「看」一個對象，同一刻，還有一組隨伴的作用一起動：被叫到、碰到、感受、取像、起意。這一組作用叫「心所」，意思是「屬於心的」。它們不是排隊一個接一個來，是同時。",
+ terms:[["心法（心王）","主體，指八識。百法說有八種。"],["心所有法","與心相應的種種作用，百法說有五十一種，分六類。"],["相應","同時生起、緣同一個對象，彼此配合，像一個團隊同時動手。"]],
+ eg:["有人在背後叫你的名字：耳識聽見聲音（心王）。同一刻，你的心被喚過去（作意）、聲音碰到耳朵（觸）、有一種感覺（受）、認出是自己的名字（想）、決定轉頭（思）。你覺得是「一瞬間」的事，唯識分析成五個作用同時在做。"],
+ map:["課堂：先講八識，再講五遍行，再講其餘心所。這一節是從八識走到心所的橋。","前接：2 八識（心王）；下一節：3-2 觸與作意。","容易混：「分析的順序」不是「發生的順序」。後面逐一講五個，只是為了說明，不是說它們先後出現。","這是漢傳唯識的說法，不是南傳阿毗達摩的「遍一切心心所」（名稱與成員不同，未逐條核）。"],
+ not:"不是五個作用依序出現；也不是「心」之外另有一個東西叫心所。",
+ orig:{t:"第二心所有法，略有五十一種，分為六位：一遍行有五、二別境有五、三善有十一、四煩惱有六、五隨煩惱有二十、六不定有四。",c:"《大乘百法明門論》卷1，天親菩薩造，玄奘譯",id:"T31n1614_p0855b23–25",st:"待人工核"},
+ act:"今天遇到一件小事（門鈴、訊息聲），事後問：除了「聽到」，還同時有什麼在動？不必分得準。",
+ recall:null},
+"3-2":{
+ one:"觸，是根、境、識三者和合，讓心碰到對象；作意，是把心提起、引向對象。",
+ plain:"觸是「碰到」：眼睛、看見的東西、看的心三樣湊在一起，心才真的接上這個對象。作意是「注意力被叫醒」：心先被提起，才朝向這個對象去。兩個都是在「受」之前的基礎動作。",
+ terms:[["三和","根（眼耳等感官）、境（對象）、識（了別的心）三者和合。"],["觸境","心、心所接觸到所緣的對象。"],["為性","它的本質。「為業」是它的作用。"],["警心","把心喚醒、提起來。"],["引心","把心引向所緣的對象。"],["所依","作為依靠、基礎。觸是受、想、思的所依。"]],
+ eg:["手機突然響：耳朵＋聲音＋聽的心聚在一起，這是「觸」。你的注意力一下被拉過去，這是「作意」。接下來才有「討厭這鈴聲」之類的感受。"],
+ map:["順序提醒：百法列名是「作意、觸、受、想、思」，成唯識論卷3講解是「觸」在前、「作意」在後。本站節名依成論，兩者並不矛盾，只是各自的排列。","前接：3-1 心所相應；下一節：3-3 受。","觸是受、想、思的依靠，所以下一節的「受」要從觸接下去。"],
+ not:"觸不是用手去碰；作意不是用力集中注意。",
+ orig:{t:"「觸」謂三和分別變異，令心、心所觸境為性，受、想、思等所依為業。",c:"《成唯識論》卷3，護法等菩薩造，玄奘譯",id:"T31n1585_p0011b19–20",st:"待人工核"},
+ orig2:{t:"作意謂能警心為性，於所緣境，引心為業；",c:"《成唯識論》卷3",id:"T31n1585_p0011c06",st:"待人工核"},
+ act:"今天停三秒，留意：你的注意力被什麼叫過去？只留意，不必評論。",
+ recall:{q:"心和心所，是先後生起還是同時生起？",a:"同時生起，叫「相應」。講解的先後只是分析的順序。"}},
+"3-3":{
+ one:"受，是心領納所緣境相的順、違，或都不是。",
+ plain:"受就是「感覺到了」：這個對象讓心覺得合意（順）、不合意（違），或兩者都不是（俱非）。有了這個感覺，心就容易生出「想要」（愛），想靠近、想躲開，或無所謂。受是身心的感覺，不是情緒的名稱，也不是好壞對錯。",
+ terms:[["領納","接收、感受到。"],["順","合意、順心的。"],["違","不合意、不順心的。"],["俱非","順、違兩者都不是，也就是不順也不違。"],["境相","所緣的對象所呈現出來的樣子。"],["為性／為業","本質／作用。受的作用是「起愛」。"],["愛","貪愛、想要。這裡是說：有了受，容易接著想要。"],["合、離、非二欲","想靠近（合）、想遠離（離）、什麼都不想（非二）。"]],
+ eg:["夏天走進冷氣房，涼涼的，順，心想多待一會兒。","被人講了一句重話，不舒服，違，心想躲開或反駁。","走路時腳踩在地上，沒什麼特別感覺，俱非，心沒有想要什麼。","要留意：這三種是「感覺」，不是「我很生氣」「我很開心」這類情緒名稱。"],
+ map:["課堂：五遍行的第三個。","前接：3-2 觸（觸是受的依靠）；下一節：3-4 想與思。","第二輪會用到：受之後起愛，這是十二緣起「觸、受、愛」那一段的基礎。","順、違、俱非，一般對應苦、樂、不苦不樂三種受（待核卷3後文）。"],
+ not:"不是情緒名稱；不是「好」或「壞」的判斷；不是身體的痛而已。",
+ orig:{t:"「受」謂領納順、違、俱非境相為性，起愛為業，能起合、離、非二欲故。",c:"《成唯識論》卷3，護法等菩薩造，玄奘譯",id:"T31n1585_p0011c11–12",st:"待人工核"},
+ act:"停三秒，問自己：現在身心是舒服、不舒服，還是都不是？",
+ opts:["舒服","不舒服","都不是"],
+ recall:{q:"觸是什麼？它為什麼是受的依靠？",a:"觸是根、境、識三者和合，讓心碰到對象。有碰到，才會有領納，所以觸是受、想、思的所依。"}},
+"3-4":{
+ one:"想，是在境上取出一個像，並安立名稱；思，是推動心去造作的意志。",
+ plain:"想是「認出來」：從一堆感覺裡取出一個樣子，叫它「蘋果」「朋友」。思是「決定要做」：推著心去行動、去選擇，業就是從思來的。五個遍行到這裡講完：作意、觸、受、想、思，同時在一念裡。",
+ terms:[["取像","在對象上取出一個相貌，抓住它。"],["施設","安立、設定。"],["名言","名稱與言說。"],["造作","使心去行動、去決定。"],["役心","驅使心。"],["善品等","善、惡、無記等不同性質的行為。"]],
+ eg:["看見圓圓紅紅的東西：取出「蘋果」的像，叫它蘋果，這是「想」。伸手拿起來吃，這個「要拿」的意志，是「思」。","想會讓人「把感覺變成念頭」：想與思常被混成「念頭」，其實一個是認出，一個是推動。"],
+ map:["課堂：五遍行的最後兩個。","前接：3-3 受；下一站：4 別境。","三個遍行一起看：受（感覺）→想（認出）→思（推動），是分析的說法，仍是同時。","「思」與業有關，第二輪談種子與業時會回來。"],
+ not:"想不是「思考」，思也不是「思想」。想是認出，思是意志。",
+ orig:{t:"「想」謂於境取像為性，施設種種名言為業。",c:"《成唯識論》卷3",id:"T31n1585_p0011c22–23",st:"待人工核"},
+ orig2:{t:"「思」謂令心造作為性，於善品等役心為業。",c:"《成唯識論》卷3",id:"T31n1585_p0011c24–25（句尾待核）",st:"待人工核"},
+ act:"今天聽到一個聲音，只告訴自己「聽到」，不要馬上加「是什麼聲、喜不喜歡」。",
+ recall:{q:"受、想、思各管什麼？",a:"受：領納順、違或都不是的感覺。想：取像、安立名稱。思：推動心造作的意志。"}}
+};
+var NAMES=[
+["作意","能警心為性，於所緣境，引心為業。把心提起、引向對象。","3-2"],
+["觸","根、境、識三和合，讓心碰到對象；是受、想、思的所依。","3-2"],
+["受","領納順、違、俱非境相的感覺；有受容易起愛。","3-3"],
+["想","在境上取像，安立名言。","3-4"],
+["思","令心造作的意志，推動心行動。","3-4"],
+["遍行","作意、觸、受、想、思五個，隨心一起生起。","3-1"],
+["心所有法","與心相應的作用，百法說五十一種，分六類。","3-1"],
+["相應","同時生起、緣同一對象。","3-1"]
+];
+/* ===== 狀態 ===== */
+function lg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S={seen:lg("ws_seen",{}),last:lg("ws_last",null),log:lg("ws_log",[]),again:lg("ws_again",{})};
+function save(){sv("ws_seen",S.seen);sv("ws_last",S.last);sv("ws_log",S.log);sv("ws_again",S.again)}
+var tab="map",view={t:"home"};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function nid(si,ni){return (si+1)+"-"+(ni+1)}
+function allIds(){var a=[];STN.forEach(function(s,i){s.nodes.forEach(function(n,j){a.push(nid(i,j))})});return a}
+function nextReady(from){var ids=allIds();var i=from?ids.indexOf(from)+1:0;for(;i<ids.length;i++)if(N[ids[i]])return ids[i];return null}
+function title(id){var p=id.split("-");return STN[p[0]-1].nodes[p[1]-1]}
+function go(t,x){tab=(t==="names"||t==="log")?t:"map";view=x||{t:t};render();window.scrollTo(0,0)}
+/* ===== 畫面 ===== */
+function nav(){$("nav").innerHTML=[["map","地圖"],["names","名相"],["log","紀錄"]].map(function(a){return '<button class="'+(tab===a[0]?"on":"")+'" onclick="go(\''+a[0]+'\')">'+a[1]+'</button>'}).join("")}
+function header(){return '<div class="top"><img src="icons/icon-192.png" alt=""><b>唯識自學站</b></div>'}
+function cta(){
+ var to=S.last&&N[S.last]?S.last:nextReady(null);
+ if(!to)return "";
+ var first=!Object.keys(S.seen).length;
+ var lab=first?"從頭開始":"回到："+title(to);
+ return '<div class="cta"><button onclick="openNode(\''+to+'\')"><small>'+(first?"第一次，先看第一節":("上次停在 "+to))+'</small>'+(first?"從頭開始：慢一念（尚備料中，先到 3-1）":"回到："+esc(title(to)))+'</button></div>';
+}
+function home(){
+ var h=header();
+ h+='<p class="sub" style="margin:0 0 6px">先看地圖，再一站一站走。每一節都是一個小段落，隨時可以停。</p>';
+ var regs={},last="";
+ h+='<div class="map"><div class="line"></div>';
+ STN.forEach(function(s,i){
+  if(s.reg!==last){h+='<div class="reg">'+s.reg+'</div>';last=s.reg}
+  var ids=s.nodes.map(function(_,j){return nid(i,j)});
+  var done=ids.some(function(x){return S.seen[x]});
+  var cur=S.last&&S.last.split("-")[0]==s.id;
+  var ready=ids.some(function(x){return N[x]});
+  h+='<button class="stn '+(cur?"cur":done?"done":"")+'" onclick="go(\'stn\',{t:\'stn\',i:'+i+'})">';
+  h+='<span class="sq"></span><span>';
+  if(cur)h+='<span class="tag">上次停在這裡</span><br>';
+  h+='<span class="nm"><span class="no">'+s.id+'</span>'+s.name+'</span>';
+  h+='<span class="st">'+s.sub+(ready?'':'<span class="soon">備料中</span>')+'</span></span></button>';
+ });
+ h+='</div>';
+ h+='<p class="sub" style="margin-top:30px">第二輪（再回頭看）：種子、三性、轉識成智。第一輪之後再開。</p>';
+ h+='<p class="foot">本站依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類，名相雖有同名者，定義與歸類不一定相同；本站不作對照。經文依 CBETA，標「待人工核」者尚未對過原頁。'+VER+'</p>';
+ return h+cta();
+}
+function stn(i){
+ var s=STN[i];
+ var h='<button class="back" onclick="go(\'map\')">‹ 地圖</button>';
+ h+='<h1 style="font-size:30px;margin-top:6px">'+s.id+'　'+s.name+'</h1><div class="sub">'+s.sub+'</div>';
+ if(s.id===3)h+='<div class="frame"><svg viewBox="0 0 300 70" width="100%" role="img" aria-label="五個方塊同在一個框內"><g>'+[0,1,2,3,4].map(function(k){return '<rect x="'+(24+k*54)+'" y="12" width="36" height="36" fill="'+(k>1?"#3C4A52":"#ECEEEE")+'" stroke="#3C4A52" stroke-width="2"/>'}).join("")+'</g><text x="150" y="66" font-size="13" text-anchor="middle" fill="#5F747A">同一念，五個一起生起</text></svg></div>';
+ h+='<div style="margin-top:10px">';
+ s.nodes.forEach(function(n,j){
+  var id=nid(i,j),ok=!!N[id];
+  var cls=S.last===id?"cur":S.seen[id]?"done":"";
+  h+='<button class="row '+cls+(ok?"":" off")+'" '+(ok?'onclick="openNode(\''+id+'\')"':'disabled')+'><span class="sq"></span><span><span class="nm">'+id+'　'+n+'</span>'+(ok?'':'<span class="soon">備料中</span>')+'</span></button>';
+ });
+ return h+'</div>'+cta();
+}
+function lay(name,body,open){return '<div class="lay'+(open?" open":"")+'"><button onclick="this.parentNode.classList.toggle(\'open\')">'+name+'<span>⌄</span></button><div class="bd">'+body+'</div></div>'}
+function origBlock(o){return '<div class="q">'+esc(o.t)+'</div><div class="cite">'+esc(o.c)+'<br>'+CB+'，'+esc(o.id)+'<br>標點依 CBETA<span class="wood">'+o.st+'</span></div>'}
+function node(id){
+ var d=N[id],p=id.split("-"),i=p[0]-1;
+ var h='<button class="back" onclick="go(\'stn\',{t:\'stn\',i:'+i+'})">‹ '+STN[i].name+'</button>';
+ h+='<div class="sub">'+id+'</div><h1 style="font-size:32px">'+title(id)+'</h1>';
+ h+='<div class="one">'+esc(d.one)+'</div>';
+ h+=lay("再說白一點",'<p>'+esc(d.plain)+'</p><p class="plain">不是什麼：'+esc(d.not)+'</p>',true);
+ h+=lay("逐詞看（釋義）",'<dl>'+d.terms.map(function(t){return '<dt>'+esc(t[0])+'</dt><dd>'+esc(t[1])+'</dd>'}).join("")+'</dl>');
+ h+=lay("舉個例子",d.eg.map(function(e){return '<p>'+esc(e)+'</p>'}).join(""),true);
+ h+=lay("放回地圖：對應與前後",d.map.map(function(e){return '<p>'+esc(e)+'</p>'}).join(""));
+ h+=lay("看原典",origBlock(d.orig)+(d.orig2?origBlock(d.orig2):'')+'<p class="cite">上面是原文，上方的白話是說明，兩者分開看。</p>');
+ h+='<div class="lay"><div style="padding:14px 0 0;font-size:14px;font-weight:700;color:var(--mid)">身邊一試（今天不做也可以）</div><p style="margin:6px 0">'+esc(d.act)+'</p>';
+ if(d.opts)h+='<div class="opt">'+d.opts.map(function(o){return '<button onclick="this.parentNode.querySelectorAll(\'button\').forEach(function(b){b.style.background=\'\';b.style.color=\'\'});this.style.background=\'#3C4A52\';this.style.color=\'#ECEEEE\'">'+o+'</button>'}).join("")+'</div><div class="sub">這是身心的感覺，不是情緒名稱，也不是好壞對錯。</div>';
+ h+='</div>';
+ if(d.recall){var rc=d.recall;h+='<div class="lay"><div style="padding:14px 0 6px;font-size:14px;font-weight:700;color:var(--mid)">先想，再看答案</div><div class="card"><div class="q" style="border:0;padding:0;font-weight:600">'+esc(rc.q)+'</div><button class="btn2" id="flip" onclick="flip(\''+id+'\')">我想好了</button><div id="ans" style="display:none"><p>'+esc(rc.a)+'</p><button class="btn2" onclick="again(\''+id+'\')">再看一次</button></div></div></div>'}
+ var nx=nextReady(id);
+ h+=(nx?'<button class="btn" onclick="done(\''+id+'\',\''+nx+'\')">前往：'+esc(title(nx))+'</button>':'')+'<button class="btn2" onclick="done(\''+id+'\')">今天到這裡</button>';
+ return h;
+}
+function flip(){$("flip").style.display="none";$("ans").style.display="block"}
+function again(id){S.again[id]=Date.now();save();$("ans").innerHTML='<p>好，下次再出現。</p>'}
+function openNode(id){S.last=id;S.seen[id]=S.seen[id]||Date.now();save();go("node",{t:"node",id:id})}
+function done(id,next){S.seen[id]=S.seen[id]||Date.now();S.last=next||id;save();if(next){openNode(next)}else{go("end",{t:"end",id:id})}}
+function end(id){return '<div class="end"><h2>停在：'+esc(title(id))+'</h2><p class="sub">下次從這裡接。</p><p class="sub" style="margin-top:30px">想隨時回來，可以把這一頁加到主畫面。</p><button class="btn2" onclick="go(\'map\')">回到地圖</button></div>'}
+function names(){
+ var h=header()+'<h2 style="font-size:24px;margin:8px 0">名相</h2>';
+ h+='<div class="note">本頁依漢傳唯識（玄奘系，百法／成唯識論）。南傳阿毗達摩是另一套獨立的分類體系，名相雖有同名者，定義與歸類不一定相同；本站不作對照，請勿以此頁名相直接套用南傳教材，反之亦然。心所數目因論書體系而異，不是同一把尺上多一個少一個。</div>';
+ h+='<input type="search" id="q" placeholder="查詞" oninput="filt()"><div id="lst">'+nl("")+'</div>';
+ h+='<p class="foot">目前只收已備料節裡出現的詞。其餘名相之後隨各站補入。</p>';
+ return h;
+}
+function nl(q){return NAMES.filter(function(n){return !q||n[0].indexOf(q)>=0||n[1].indexOf(q)>=0}).map(function(n){return '<div class="entry"><b>'+n[0]+'</b>　<button class="link" onclick="openNode(\''+n[2]+'\')">'+n[2]+' '+esc(title(n[2]))+' ›</button><br>'+esc(n[1])+'</div>'}).join("")||'<p class="sub">沒有符合的詞。</p>'}
+function filt(){$("lst").innerHTML=nl($("q").value.trim())}
+function logv(){
+ var h=header()+'<h2 style="font-size:24px;margin:8px 0">紀錄</h2>';
+ h+='<div class="note">四欄只是整理的順序，心所並非一個接一個出現。這不是診斷自己，也不是功課。可以留白。</div>';
+ h+='<label>事<small>只寫事實：發生了什麼</small></label><textarea id="f1"></textarea>';
+ h+='<label>身體與心裡的感受<small>舒服、不舒服，還是都不是</small></label><textarea id="f2"></textarea>';
+ h+='<label>加上去的話<small>近於想、思，不必對號</small></label><textarea id="f3"></textarea>';
+ h+='<label>當時做了什麼<small>可空</small></label><textarea id="f4"></textarea>';
+ h+='<button class="btn" onclick="addlog()">存下這一念</button>';
+ h+='<div style="margin-top:24px">'+S.log.slice().reverse().map(function(e){return '<div class="entry"><span class="sub">'+new Date(e.t).toLocaleString("zh-TW")+(e.from?'　來自：'+esc(e.from):'')+'</span>'+[e.a,e.b,e.c,e.d].map(function(x,i){return x?'<div><span class="sub">'+["事","感受","加上去的話","做了什麼"][i]+'：</span>'+esc(x)+'</div>':''}).join("")+'</div>'}).join("")+'</div>';
+ h+='<button class="btn2" onclick="exp()">匯出備份</button><div class="note">備份內含：來過、停點、一念記錄。資料只存在這個瀏覽器；iPhone 的 Safari 與「加入主畫面」是兩份儲存，請固定用主畫面版，並定期匯出。</div>';
+ return h;
+}
+function addlog(){var e={t:Date.now(),a:$("f1").value,b:$("f2").value,c:$("f3").value,d:$("f4").value,from:S.last?title(S.last):""};if(!(e.a||e.b||e.c||e.d))return;S.log.push(e);save();render()}
+function exp(){var b=new Blob([JSON.stringify({ver:VER,seen:S.seen,last:S.last,log:S.log,again:S.again},null,1)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="唯識自學站備份.json";a.click()}
+function render(){
+ nav();var h="";
+ if(tab==="names")h=names();else if(tab==="log")h=logv();
+ else if(view.t==="stn")h=stn(view.i);else if(view.t==="node")h=node(view.id);else if(view.t==="end")h=end(view.id);else h=home();
+ $("app").innerHTML=h;
+}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
