@@ -94,7 +94,7 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 <nav id="nav"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v0.31　2026-12-09";
+var VER="v0.4　2026-12-09";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -355,7 +355,19 @@ function render(){
  $("app").innerHTML=h;
 }
 applySet();render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){});
+function chk(){
+ fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+  var m=t.match(/var VER="([^"]+)"/);
+  if(m&&m[1]!==VER){
+   var g="ws_rl_"+m[1];
+   if(!sessionStorage.getItem(g)){sessionStorage.setItem(g,"1");
+    if(window.caches)caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(function(){location.reload()});else location.reload();}
+  }
+ }).catch(function(){});
+}
+chk();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
 </script>
 </body>
 </html>
