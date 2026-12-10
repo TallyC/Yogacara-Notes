@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="唯識">
 <style>
-:root{--bg:#ECEEEE;--ink:#3C4A52;--mid:#566B71;--fog:#9DB0B4;--soft:#D5DCDD;--red:#B5342B;--wood:#A8845C;--ser:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;--san:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Heiti TC",sans-serif}
+:root{--bg:#ECEEEE;--ink:#3C4A52;--mid:#566B71;--fog:#6E8389;--soft:#D5DCDD;--red:#B5342B;--wood:#A8845C;--ser:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;--san:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Heiti TC",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body,var(--san));font-size:16px;line-height:var(--lh,1.7)}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -79,6 +79,9 @@ dl{margin:0}dt{font-family:var(--ser);font-weight:700;margin-top:10px}dd{margin:
 .opt button{flex:1;min-height:48px;border:1px solid var(--mid);font-family:var(--ser);font-weight:700;font-size:16px}
 textarea{width:100%;min-height:84px;border:1px solid var(--mid);background:var(--bg);font:inherit;padding:8px;color:var(--ink)}
 textarea:focus{outline:2px solid var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lay>button span{transition:transform .15s}
+.lay.open>button span{transform:rotate(180deg)}
 label{display:block;font-weight:700;margin-top:14px}
 label small{display:block;font-weight:500;color:var(--mid);font-size:14px}
 input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);background:var(--bg);font:inherit;padding:0 10px;color:var(--ink)}
@@ -95,10 +98,10 @@ input[type=search]{width:100%;min-height:44px;border:1px solid var(--mid);backgr
 </head>
 <body>
 <div id="app"></div>
-<nav id="nav"></nav>
+<nav id="nav" aria-label="主要分頁"></nav>
 <script>
 /* ===== 資料 ===== */
-var VER="v1.2.6　2026-12-10";
+var VER="v1.2.7　2026-12-10";
 var STN=[
 {id:1,name:"百法",sub:"五類一切法",reg:"全貌",nodes:["慢一念","法與百法","五類一切法","唯識二字"]},
 {id:2,name:"八識",sub:"心王",reg:"心王",nodes:["識是了別","前五識","第六識","末那識","阿賴耶識"]},
@@ -554,7 +557,7 @@ function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var S={seen:lg("ws_seen",{}),last:lg("ws_last",null),log:lg("ws_log",[]),again:lg("ws_again",{})};
 function save(){sv("ws_seen",S.seen);sv("ws_last",S.last);sv("ws_log",S.log);sv("ws_again",S.again)}
 var ST=lg("ws_set",{});ST.k=ST.k||1;ST.f=ST.f||"san";ST.lh=ST.lh||1.7;ST.th=ST.th||"fog";ST.all=!!ST.all;
-var TH={fog:{},paper:{'--bg':'#F4EEE0','--ink':'#3A3A38','--mid':'#6B6A62','--fog':'#B8B2A0','--soft':'#E4DDC8'},dark:{'--bg':'#1F272B','--ink':'#E3E9EA','--mid':'#A9BCC1','--fog':'#5F747A','--soft':'#3C4A52','--red':'#D1584E','--wood':'#C9A878'}};
+var TH={fog:{},paper:{'--bg':'#F4EEE0','--ink':'#3A3A38','--mid':'#6B6A62','--fog':'#8A8270','--soft':'#E4DDC8'},dark:{'--bg':'#1F272B','--ink':'#E3E9EA','--mid':'#A9BCC1','--fog':'#5F747A','--soft':'#3C4A52','--red':'#D1584E','--wood':'#C9A878'}};
 function applySet(){var r=document.documentElement.style;['--bg','--ink','--mid','--fog','--soft','--red','--wood'].forEach(function(x){r.removeProperty(x)});var t=TH[ST.th]||{};for(var x in t)r.setProperty(x,t[x]);r.setProperty('--k',ST.k);r.setProperty('--lh',ST.lh);r.setProperty('--body',ST.f==='ser'?'var(--ser)':'var(--san)');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=ST.th==='dark'?'#1F272B':ST.th==='paper'?'#F4EEE0':'#3C4A52'}
 function setS(k,v){ST[k]=v;sv('ws_set',ST);applySet();render()}
 var tab="map",view={t:"home"};
@@ -566,7 +569,7 @@ function nextReady(from){var ids=allIds();var i=from?ids.indexOf(from)+1:0;for(;
 function title(id){var p=id.split("-");return STN[p[0]-1].nodes[p[1]-1]}
 function go(t,x){tab=(t==="names"||t==="log"||t==="set")?t:"map";view=x||{t:t};render();window.scrollTo(0,0)}
 /* ===== 畫面 ===== */
-function nav(){$("nav").innerHTML=[["map","地圖"],["names","名相"],["log","紀錄"]].map(function(a){return '<button class="'+(tab===a[0]?"on":"")+'" onclick="go(\''+a[0]+'\')">'+a[1]+'</button>'}).join("")}
+function nav(){$("nav").innerHTML=[["map","地圖"],["names","名相"],["log","紀錄"]].map(function(a){return '<button class="'+(tab===a[0]?"on":"")+'"'+(tab===a[0]?' aria-current="page"':'')+' onclick="go(\''+a[0]+'\')">'+a[1]+'</button>'}).join("")}
 function header(){return '<div class="top"><img src="icons/icon-192.png" alt="" onerror="this.style.display=\'none\'"><b>唯識自學站</b><button class="gear" onclick="go(\'set\')">設定</button></div>'}
 function cta(){
  var to=S.last&&N[S.last]?S.last:nextReady(null);
@@ -611,7 +614,7 @@ function stn(i){
  });
  return h+'</div>'+cta();
 }
-function lay(name,body,open){return '<div class="lay'+((open||ST.all)?" open":"")+'"><button onclick="this.parentNode.classList.toggle(\'open\')">'+name+'<span>⌄</span></button><div class="bd">'+body+'</div></div>'}
+var layN=0;function lay(name,body,open){layN++;var id='lay-'+layN;var isOpen=!!(open||ST.all);return '<div class="lay'+(isOpen?" open":"")+'"><button aria-expanded="'+isOpen+'" aria-controls="'+id+'" onclick="var p=this.parentNode;p.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',p.classList.contains(\'open\'))">'+name+'<span>⌄</span></button><div class="bd" id="'+id+'">'+body+'</div></div>'}
 function origBlock(o){return '<div class="q">'+esc(o.t)+'</div><div class="cite">'+esc(o.c)+'<br>'+CB+'，'+esc(o.id)+'<br>標點依 CBETA<span class="wood">'+o.st+'</span></div>'}
 function fig(k){
  var L=["觸","作意","受","想","思"];
@@ -695,7 +698,7 @@ function setv(){
  return h;
 }
 function render(){
- nav();var h="";
+ layN=0;nav();var h="";
  if(tab==="names")h=names();else if(tab==="log")h=logv();else if(tab==="set")h=setv();
  else if(view.t==="stn")h=stn(view.i);else if(view.t==="node")h=node(view.id);else if(view.t==="end")h=end(view.id);else h=home();
  $("app").innerHTML=h;
