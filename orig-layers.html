@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>經典層次圖 — 唯識自學站</title>
+<style>
+:root{--bg:#ECEEEE;--ink:#3C4A52;--mid:#566B71;--fog:#6E8389;--soft:#D5DCDD;--red:#B5342B;--wood:#A8845C;--ser:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;--san:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Heiti TC",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--san);font-size:16px;line-height:1.7}
+body{padding-bottom:60px}
+#app{max-width:960px;margin:0 auto;padding:16px 20px 60px}
+h1,h2,h3{font-family:var(--ser);font-weight:700;margin:0}
+h1{font-size:28px}h2{font-size:24px;margin:36px 0 8px}h3{font-size:19px;margin:22px 0 6px}
+.sub{font-size:14px;color:var(--mid)}
+.note{font-size:14px;color:var(--mid);border-left:3px solid var(--wood);padding:2px 0 2px 10px;margin:10px 0}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.top b{font-family:var(--ser);font-size:19px}
+.seg{display:flex;gap:8px;margin:8px 0}.seg button{flex:1;min-height:44px;border:1px solid var(--mid);font-weight:500;background:var(--bg);color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.nav a{border:1px solid var(--mid);padding:6px 12px;color:var(--ink);text-decoration:none;font-size:15px}
+.layers{display:flex;flex-direction:column-reverse;gap:0;margin:20px 0 8px}
+.layer{border:2px solid var(--fog);padding:14px 16px;background:var(--bg)}
+.layer+.layer{border-bottom:none}
+.layer .lv{font-size:13px;font-weight:700;color:var(--mid);letter-spacing:1px}
+.layer h3{font-size:22px;margin:2px 0}
+.layer .meta{font-size:14px;color:var(--mid)}
+.layer .big{font-size:18px;font-weight:700;margin:8px 0 4px}
+.layer p{margin:4px 0}
+.layer.l4{border-color:var(--ink)}
+.layer.l4 h3{font-size:24px}
+.arrow{text-align:center;color:var(--mid);font-size:14px;padding:2px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--fog);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mid);font-weight:700}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.foot{font-size:14px;color:var(--mid);margin-top:36px}
+a{color:var(--ink)}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top"><b>唯識自學站</b><span class="sub">經典層次圖</span></div>
+<h1>四部原典，層次怎麼疊</h1>
+<p class="sub">由下往上讀：越往下越是工具與骨架，越往上越是開展與全貌。先分法，才知道要講什麼；再立根本頌，才有骨架；再廣釋，才有血肉；最後用綱要收攝，才看到全貌。</p>
+<div class="seg" role="group" aria-label="配色">
+<button data-th="fog" class="on">霧青</button>
+<button data-th="paper">米紙</button>
+<button data-th="dark">深色</button>
+</div>
+<div class="nav">
+<a href="orig-context.md">分析文件</a><a href="orig-compare.html">原典對照頁</a><a href="index.html">← 回到站裡</a>
+</div>
+
+<div class="layers">
+<div class="layer l1">
+<div class="lv">第 1 層 · 分類</div>
+<h3>《大乘百法明門論》</h3>
+<p class="meta">天親菩薩造　唐 玄奘譯　·　T31n1614　·　1 卷　·　CBETA 2026.R3</p>
+<p>先把一切法分五類一百個：心法 8、心所有法 51、色法 11、心不相應行法 24、無為法 6。站裡第 1 站的五類、第 3–8 站的六位心所，站名與名數都從這裡來。</p>
+<p class="big">343／542 字　·　63.28%</p>
+<p class="sub">四部裡覆蓋最高；還沒引約 199 字（開頭問答句與心所後四位名數細目）</p>
+</div>
+<div class="layer l2">
+<div class="lv">第 2 層 · 根本頌</div>
+<h3>《唯識三十頌》</h3>
+<p class="meta">世親菩薩造　唐 玄奘譯　·　T31n1586　·　1 卷　·　CBETA 2026.R3</p>
+<p>三十首偈子立骨架：頌 1–24 唯識相（能變識與心所）、頌 25 唯識性（真如）、頌 26–30 唯識行位（五位）。成唯識論就是釋這三十頌的。</p>
+<p class="big">110／1,145 字　·　9.61%</p>
+<p class="sub">只引頌 2–7；頌 1、頌 8–30（24 頌）還沒引</p>
+</div>
+<div class="layer l3">
+<div class="lv">第 3 層 · 廣釋</div>
+<h3>《成唯識論》</h3>
+<p class="meta">護法等菩薩造　唐 玄奘譯　·　T31n1585　·　10 卷　·　CBETA 2026.R3</p>
+<p>依三十頌逐句廣釋成十卷：卷 1–2 阿賴耶識與種子、卷 3–7 遍行別境與善惡心所、卷 8 三性、卷 9 三無性與五位、卷 10 轉依四智。站裡 80 則引文有 70 則出自這部。</p>
+<p class="big">1,805／79,878 字　·　2.26%</p>
+<p class="sub">卷 6 引最多（42 則，12.00%）；卷 8、9、10 一則都還沒引</p>
+</div>
+<div class="layer l4">
+<div class="lv">第 4 層 · 綱要</div>
+<h3>《攝大乘論》</h3>
+<p class="meta">無著菩薩造　唐 玄奘譯　·　T31n1594　·　3 卷（上、中、下）　·　CBETA 2026.R3</p>
+<p>十相收攝整個大乘：所知依、所知相、入所知相、彼入因果、彼因果修差別、增上戒、增上心、增上慧、彼果斷、彼果智。第二輪十相分階段講的骨架就是它。</p>
+<p class="big">0／24,444 字　·　0.00%</p>
+<p class="sub">全部還沒引用；第二輪分三階段講</p>
+</div>
+</div>
+<p class="sub" style="text-align:center">▲ 越往上，越是收攝全貌</p>
+
+<h2>站內對應：每一站對到哪一層</h2>
+<table>
+<tr><th>站</th><th>站名</th><th>引文數</th><th>對應原典</th></tr>
+<tr><td>1</td><td>百法</td><td>5 則</td><td>分類層《百法》卷 1（2 則）；廣釋層《成論》卷 1（3 則）</td></tr>
+<tr><td>2</td><td>八識</td><td>10 則</td><td>《百法》卷 1（1 則）；《成論》卷 1、2、4、5；根本頌頌 2–7（2 則）</td></tr>
+<tr><td>3</td><td>遍行</td><td>7 則</td><td>《百法》卷 1（1 則）；《成論》卷 3（5 則）、卷 5（1 則）</td></tr>
+<tr><td>4</td><td>別境</td><td>5 則</td><td>《成論》卷 5（5 則）</td></tr>
+<tr><td>5</td><td>善</td><td>12 則</td><td>《成論》卷 6（12 則）</td></tr>
+<tr><td>6</td><td>煩惱</td><td>9 則</td><td>《成論》卷 6（9 則）</td></tr>
+<tr><td>7</td><td>隨煩惱</td><td>21 則</td><td>《成論》卷 6（21 則）</td></tr>
+<tr><td>8</td><td>不定</td><td>5 則</td><td>《成論》卷 7（5 則）</td></tr>
+<tr><td>9</td><td>其餘三類</td><td>6 則</td><td>《百法》卷 1（4 則）；《成論》卷 1（2 則）</td></tr>
+<tr class="tot"><td>1–9</td><td>第一輪</td><td>80 則</td><td>《成論》70 則、《百法》8 則、《三十頌》2 則、《攝論》0 則</td></tr>
+</table>
+
+<h2>第二輪三階段：對到哪一層</h2>
+<table>
+<tr><th>階段</th><th>站（草案）</th><th>十相</th><th>對應原典</th></tr>
+<tr><td>一　打底</td><td>10 所知依、11 所知相</td><td>相 1–2</td><td>《成論》卷 2、卷 8；《三十頌》頌 17–25；《攝論》分 2–3</td></tr>
+<tr><td>二　修行</td><td>12 入所知相、13 六波羅蜜多、14 十地、15 三學</td><td>相 3–8</td><td>《攝論》分 4–9；《成論》卷 5、6、9 為輔</td></tr>
+<tr><td>三　果</td><td>16 彼果斷、17 彼果智</td><td>相 9–10</td><td>《成論》卷 9–10；《三十頌》頌 26–30；《攝論》分 10–11</td></tr>
+</table>
+<p class="sub">站數與站名皆為草案、未定案；站號甲（接著編 10–17）乙（第二輪另起）待使用者選。詳見 REVISION-PLAN.md 第七節。</p>
+
+<h2>還沒覆蓋的層</h2>
+<ul>
+<li><b>《成論》卷 8、9、10</b>：一則都還沒引——三性、四緣十因後半、三無性、五位修行、轉依四智都在這三卷，是第二輪的主要範圍。</li>
+<li><b>《成論》卷 2 只引 1 則</b>：種子、熏習的大半內容還沒引；卷 4 也只引 2 則，末那識詳論大半未引。</li>
+<li><b>《三十頌》頌 1、頌 8–30（24 頌）未引</b>：只引了頌 2–7。</li>
+<li><b>《百法》約 199 字未引</b>：開頭問答句與心所後四位名數細目。</li>
+<li><b>《攝論》全部分未引</b>：第二輪才開始。</li>
+</ul>
+
+<p class="foot">這張圖講的是原典之間的層次，不是閱讀進度。覆蓋率是指「引文覆蓋了原典多少字」，不是你讀了多少節；讀了多少節，看站裡地圖的進度。數字是 2026-12-11 用程式從 CBETA 2026.R3 原檔（cbeta-org/xml-p5，2026-08-05 版）算的，細節與出處見分析文件 orig-context.md。</p>
+<p class="foot">唯識自學站　經典層次圖　2026-12-11</p>
+</div>
+<script>
+var TH={fog:{},paper:{'--bg':'#F4EEE0','--ink':'#3A3A38','--mid':'#6B6A62','--fog':'#8A8270','--soft':'#E4DDC8'},dark:{'--bg':'#1F272B','--ink':'#E3E9EA','--mid':'#A9BCC1','--fog':'#5F747A','--soft':'#3C4A52','--red':'#D1584E','--wood':'#C9A878'}};
+function apply(th){var r=document.documentElement.style;['--bg','--ink','--mid','--fog','--soft','--red','--wood'].forEach(function(x){r.removeProperty(x)});var t=TH[th]||{};for(var x in t)r.setProperty(x,t[x]);try{localStorage.setItem('oc_th',th)}catch(e){}document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.th===th)})}
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){apply(b.dataset.th)}});
+try{apply(localStorage.getItem('oc_th')||'fog')}catch(e){apply('fog')}
+</script>
+</body>
+</html>
