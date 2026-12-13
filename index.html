@@ -222,7 +222,7 @@ mark{background:var(--hi);color:inherit;border-radius:3px;padding:0 1px}
 'use strict';
 var DATA=JSON.parse(document.getElementById('ws-data').textContent);
 var BK=DATA.BOOKS,ST=DATA.ST,LS=DATA.LS,CARDS=DATA.CARDS,G=DATA.G;
-var VER="v2.0.0　2026-12-13";
+var VER="v2.0.1　2026-12-13";
 /* ---------- storage ---------- */
 var MEM={},MIGRATED=0;
 var store={get:function(k,d){try{var v=localStorage.getItem('wsx2_'+k);return v==null?(k in MEM?MEM[k]:d):JSON.parse(v)}catch(e){return k in MEM?MEM[k]:d}},
@@ -521,7 +521,7 @@ function viewFind(q){
  $('#fgo').onclick=run;inp.onkeydown=function(e){if(e.key==='Enter')run()};var tm=null;inp.oninput=function(){clearTimeout(tm);tm=setTimeout(run,350)};
  findRun(q);if(!q)inp.focus()}
 function findRun(q){var out=$('#fres');if(!out)return;
- if(!q){out.innerHTML='<p class="mut">可以查 147 張名相卡（51 個心所加 96 個名相），也可以查七部論的全文。</p><h2>六位心所</h2>'+Object.keys(G).map(function(g){return '<h3>'+esc(g)+'</h3><div class="cards">'+G[g].map(function(n){return '<button type="button" class="chip" data-card="'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div>'}).join('');return}
+ if(!q){out.innerHTML='<div class="box"><b>提醒：</b>唯識只是佛法裡分析「心如何染、如何淨」的一套精細地圖。阿含講五蘊、六入、十二因緣，沒有第七、第八識；中觀強調一切法連識也沒有獨立自性；漢傳（包括法鼓山聖嚴法師）重實修，常把唯識當成幫助理解心與煩惱的工具。各家不是誰推翻誰，是切入點不同；學完請回到自己的修行與生活。</div><p class="mut">可以查 147 張名相卡（51 個心所加 96 個名相），也可以查七部論的全文。</p><h2>六位心所</h2>'+Object.keys(G).map(function(g){return '<h3>'+esc(g)+'</h3><div class="cards">'+G[g].map(function(n){return '<button type="button" class="chip" data-card="'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div>'}).join('');return}
  var nq=norm(q),cs=Object.keys(CARDS).filter(function(k){var c=CARDS[k];return k.indexOf(q)>=0||norm((c.gp||'')+(c.al||'')).indexOf(nq)>=0}).sort(function(a,b){return (a===q?-1:0)-(b===q?-1:0)||a.length-b.length});
  buildIdx();var hits=[],total=0;IDX.forEach(function(x){var i=x[3].indexOf(nq);if(i>=0){total++;if(hits.length<60)hits.push([x,i])}});
  var h='<h2>名相卡<small class="sm">　'+cs.length+' 張</small></h2>'+(cs.length?cs.slice(0,30).map(function(k){var c=CARDS[k];return '<button type="button" class="hit" data-card="'+esc(k)+'"><b>'+esc(k)+'</b><span class="sm">'+esc(c.g)+'・'+esc((c.gp||'').slice(0,40))+'</span></button>'}).join(''):'<p class="mut">沒有名相卡叫這個名字。</p>');
@@ -536,20 +536,31 @@ function wireLog(){$$('[data-save]').forEach(function(b){b.onclick=function(){va
  if(!e.f1&&!e.f2&&!e.f3&&!e.f4){toast('先寫一點再存');return}
  LOG.unshift(e);store.set('log',LOG);$$('[data-f]',f).forEach(function(x){x.value=''});toast('存好了，共 '+LOG.length+' 筆');if(location.hash.indexOf('#/記')===0)viewLog()}})}
 function notesText(){return Object.keys(NOTES).filter(function(k){return NOTES[k]&&NOTES[k].length}).map(function(k){return '【'+k+' '+(LS[k]?LS[k].name:'')+'】\n'+NOTES[k].map(function(x){return '- '+new Date(x.t).toLocaleDateString('zh-TW')+'：'+x.txt}).join('\n')}).join('\n\n')}
+function restore(txt){var o;try{o=JSON.parse(String(txt).trim())}catch(e){return -1}if(!o||typeof o!=='object')return -1;var n=0,have={};LOG.forEach(function(e){have[e.t+'|'+e.f1]=1});
+ var add=function(e){if(have[e.t+'|'+e.f1])return;have[e.t+'|'+e.f1]=1;LOG.push(e);n++};
+ if(o.entries||o.done){(o.entries||[]).forEach(function(e,i){var d=new Date(String(e.at||'').replace(/\//g,'-').replace(' ','T'));if(isNaN(d))d=new Date(String(e.at||''));if(isNaN(d))d=new Date(Date.now()-i*1000);add({t:d.toISOString(),st:null,f1:e.ev||'',f2:e.sh||'',f3:e.th||'',f4:e.ac||'',f5:e.xs||'',from:'舊版自學站'})});
+  Object.keys(o.note||{}).forEach(function(k){var v=o.note[k];if(!v)return;var m=/^w(\d+)$/.exec(k),key=m?'舊版第'+(+m[1]+1)+'週筆記':'舊版筆記 '+k;if(!(NOTES[key]||[]).some(function(x){return x.txt===v})){(NOTES[key]=NOTES[key]||[]).push({t:Date.now(),txt:String(v)});n++}});
+  if(o.done&&Object.keys(o.done).length){var od=store.get('olddone',{});Object.keys(o.done).forEach(function(k){if(o.done[k])od[k]=1});store.set('olddone',od);n++}}
+ else if(o.log||o.read||o.notes){(o.log||[]).forEach(add);Object.keys(o.read||{}).forEach(function(k){if(LS[k]&&!READ[k]){READ[k]=o.read[k];n++}});Object.keys(o.notes||{}).forEach(function(k){(o.notes[k]||[]).forEach(function(x){if(!(NOTES[k]||[]).some(function(y){return y.t===x.t})){(NOTES[k]=NOTES[k]||[]).push(x);n++}})});Object.keys(o.again||{}).forEach(function(k){AGAIN[k]=o.again[k]})}
+ else return -1;
+ LOG.sort(function(a,b){return a.t<b.t?1:-1});store.set('log',LOG);store.set('read',READ);store.set('notes',NOTES);store.set('again',AGAIN);return n}
 function logText(){var nt=notesText();return (nt?'# 每節筆記\n\n'+nt+'\n\n# 記一念\n\n':'')+LOG.map(function(e){var d=new Date(e.t);return '【'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+(e.st!=null&&ST[e.st]?'・'+ST[e.st].nm:'')+(e.f5?'・心所：'+e.f5:'')+'】\n事：'+(e.f1||'')+'\n感受：'+(e.f2||'')+'\n腦中的話：'+(e.f3||'')+'\n做了什麼：'+(e.f4||'')+(e.from?'\n（來自：'+e.from+'）':'')}).join('\n\n')}
 function viewLog(){
  var done=ST.filter(function(s){return stState(s)===2}).length;
  var h='<h1>記</h1><h2>讀過的站</h2><div class="prog" aria-label="十三站進度">'+ST.map(function(s){return '<i class="s'+stState(s)+'" title="'+esc(s.nm)+'"></i>'}).join('')+'</div><p class="sm">讀完 '+done+'／13 站；解說點開過 '+Object.keys(READ).length+'／34 節。</p>';
  h+='<h2>書讀到哪裡</h2><div>'+DATA.SHELF.main.concat(DATA.SHELF.sup.filter(function(x){return x!=='bs'})).map(function(b){return '<p style="margin:2px 0"><b style="font-family:var(--ser)">'+esc(BK[b].n)+'</b>　<span class="sm">'+posLabel(b)+'</span></p>'}).join('')+'</div>';
  var nn=Object.keys(NOTES).reduce(function(a,k){return a+(NOTES[k]||[]).length},0);
- if(nn)h+='<h2>每節筆記 '+nn+' 則</h2>'+Object.keys(NOTES).filter(function(k){return NOTES[k]&&NOTES[k].length&&LS[k]}).map(function(k){var s=ST.filter(function(x){return x.ids.indexOf(k)>=0})[0];return '<div class="ent"><div class="sm"><b>'+esc(k)+'　'+esc(LS[k].name)+'</b>'+(s?'　<button class="more" type="button" data-go="#/站/'+s.id+'/jie">到這一站 →</button>':'')+'</div>'+NOTES[k].map(function(x){return '<p style="margin:2px 0">'+esc(x.txt)+'</p>'}).join('')+'</div>'}).join('');
+ if(nn)h+='<h2>每節筆記 '+nn+' 則</h2>'+Object.keys(NOTES).filter(function(k){return NOTES[k]&&NOTES[k].length}).map(function(k){var s=ST.filter(function(x){return x.ids.indexOf(k)>=0})[0];return '<div class="ent"><div class="sm"><b>'+esc(k)+(LS[k]?'　'+esc(LS[k].name):'')+'</b>'+(s?'　<button class="more" type="button" data-go="#/站/'+s.id+'/jie">到這一站 →</button>':'')+'</div>'+NOTES[k].map(function(x){return '<p style="margin:2px 0">'+esc(x.txt)+'</p>'}).join('')+'</div>'}).join('');
  h+='<h2>記一念</h2>'+logForm('');
+ var od=store.get('olddone',null);if(od){var wk=['總覽與遍行','別境五','善（上）','善（下）','根本煩惱','小隨煩惱','中隨與大隨','不定四與總複習'];h+='<h2>舊版八週打卡</h2><p class="sm">新版不分週，這裡只留紀錄。</p>'+wk.map(function(t,i){var n=0;for(var k=0;k<4;k++)if(od['w'+i+'-'+k])n++;return '<p style="margin:2px 0">第 '+(i+1)+' 週 '+t+'　<span class="sm">'+(n===4?'四項都完成':'完成 '+n+'／4')+'</span></p>'}).join('')}
  h+='<h2>我寫過的 '+LOG.length+' 筆</h2>';
- h+='<div class="row"><button class="btn" type="button" id="cp">複製全部（貼給 Claude）</button><button class="btn" type="button" id="dl">下載備份</button></div>';
+ h+='<div class="row"><button class="btn" type="button" id="cp">複製全部（貼給 Claude）</button><button class="btn" type="button" id="dl">下載備份</button><button class="btn" type="button" id="rs">貼上備份還原</button></div><div id="rsbox" hidden><p class="sm">舊的 claude.ai 唯識自學站按「複製備份碼」得到的那串文字，或這個工具下載的備份內容，都可以貼在這裡。會合併進來，不會蓋掉現有的。</p><textarea id="rstxt" aria-label="貼上備份碼" style="width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--surf);padding:8px"></textarea><button class="btn pri" type="button" id="rsgo">合併進來</button></div>';
  h+=LOG.map(function(e,i){var d=new Date(e.t);return '<div class="ent"><div class="sm"><b>'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'</b>'+(e.st!=null&&ST[e.st]?'・'+esc(ST[e.st].nm):(e.from?'・'+esc(e.from):''))+(e.f5?'・'+esc(e.f5):'')+'</div>'+['f1','f2','f3','f4'].filter(function(k){return e[k]}).map(function(k){return '<p style="margin:2px 0">'+esc(e[k])+'</p>'}).join('')+'<button class="more" type="button" data-del="'+i+'">刪除這筆</button></div>'}).join('');
  render(h);wireLog();
  $('#cp').onclick=function(){var t=logText();if(!t){toast('還沒有紀錄');return}(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('已複製')},function(){openSheet('<h2>複製下面的文字</h2><textarea style="width:100%;min-height:50vh" readonly>'+esc(t)+'</textarea>','複製')})};
  $('#dl').onclick=function(){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({ver:VER,log:LOG,read:READ,pos:POS,notes:NOTES,again:AGAIN},null,1)],{type:'application/json'}));a.download='唯識自學站-紀錄.json';a.click();toast('如果沒有下載，請改用「複製全部」')}catch(e){toast('這裡不能下載，請改用「複製全部」')}};
+ $('#rs').onclick=function(){var b=$('#rsbox');b.hidden=!b.hidden;if(!b.hidden)$('#rstxt').focus()};
+ $('#rsgo').onclick=function(){var n=restore($('#rstxt').value);if(n<0){toast('看不懂這段文字，請確認是完整的備份碼');return}toast('合併了 '+n+' 項');viewLog()};
  $$('[data-del]').forEach(function(b){b.onclick=function(){if(b.dataset.ok){LOG.splice(+b.dataset.del,1);store.set('log',LOG);viewLog();toast('刪掉了')}else{b.dataset.ok='1';b.textContent='再點一次就刪除'}}})}
 /* ---------- settings ---------- */
 function openSettings(){var th=[['mist','霧青'],['paper','米紙'],['warm','暖木'],['dark','深色']];
