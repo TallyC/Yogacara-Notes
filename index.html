@@ -36,7 +36,7 @@ nav.tabs button b{font:700 1.15rem var(--ser)}
 nav.tabs button small{font-size:13px}
 nav.tabs button[aria-current=page]{color:var(--ink)}
 nav.tabs button[aria-current=page] b{color:var(--red)}
-main{padding:14px 0 calc(90px + env(safe-area-inset-bottom))}
+main{padding:14px 0 calc(var(--tabh,90px) + 120px + env(safe-area-inset-bottom))}
 .view[hidden]{display:none}
 h1{font:700 1.75rem/1.25 var(--ser);margin:6px 0 4px;letter-spacing:.03em}
 h2{font:700 1.3rem/1.35 var(--ser);margin:26px 0 8px}
@@ -80,7 +80,7 @@ p{margin:0 0 10px}
 .legend i{display:inline-block;width:16px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
 .next{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);border:0;width:100%;text-align:left;min-height:56px}
 .next b{font:700 1.1rem var(--ser)}.next span{font-size:.875rem;opacity:.85}
-.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px} .stgrid.sm3{grid-template-columns:repeat(3,1fr);gap:6px} .stgrid.sm3 button{min-height:46px;padding:4px 6px;gap:6px} .stgrid.sm3 b{font-size:.95rem;line-height:1.3} .stgrid.sm3 .no{width:26px;height:26px;font-size:12px;line-height:22px}
 .stgrid button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surf);text-align:left}
 .stgrid b{font:700 1rem var(--ser);display:block}.stgrid small{font-size:13px;color:var(--mid)}
 .no{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);font:700 13px/26px var(--san);text-align:center;color:var(--ink);background:var(--surf)}
@@ -199,7 +199,7 @@ mark{background:var(--hi);color:inherit;border-radius:3px;padding:0 1px}
 .prog i{height:14px;border-radius:3px;background:var(--soft)}.prog i.s1{background:color-mix(in srgb,var(--red) 35%,var(--surf))}.prog i.s2{background:var(--red)}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:40}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86vh;overflow:auto;background:var(--surf);border-radius:18px 18px 0 0;padding:6px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--surf);border-radius:18px 18px 0 0;padding:6px 18px calc(72px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
 @media(min-width:760px){.sheet{left:50%;transform:translateX(-50%);width:640px;bottom:20px;border-radius:18px;max-height:80vh}}
 .sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 6px}
 .sheet .x{position:sticky;top:0;float:right}
@@ -276,7 +276,7 @@ h2 .pptag{font-size:.7rem}
 'use strict';
 var DATA=JSON.parse(document.getElementById('ws-data').textContent);
 var BK=DATA.BOOKS,ST=DATA.ST,LS=DATA.LS,CARDS=DATA.CARDS,G=DATA.G;
-var VER="v2.1.0　2026-12-14";
+var VER="v2.1.1　2026-12-14";
 /* ---------- storage ---------- */
 var MEM={},MIGRATED=0;
 var store={get:function(k,d){try{var v=localStorage.getItem('wsx2_'+k);return v==null?(k in MEM?MEM[k]:d):JSON.parse(v)}catch(e){return k in MEM?MEM[k]:d}},
@@ -299,7 +299,7 @@ var AGAIN=store.get('again',{});    // lessonId -> time（舊版「再看一次�
  if(set&&!store.get('set',null)){S.th=({fog:'mist',paper:'paper',warm:'warm',dark:'dark'})[set.th]||'mist';S.z=[1,1.12,1.25,1.4].reduce(function(a,b){return Math.abs(b-(set.k||1))<Math.abs(a-(set.k||1))?b:a},1);store.set('set',S)}
  store.set('read',READ);store.set('log',LOG);store.set('notes',NOTES);store.set('again',AGAIN);if(LAST!=null)store.set('last',LAST);store.set('mig',1);
  if(n)MIGRATED=n})();
-function applySet(){var r=document.documentElement;r.style.setProperty('--z',S.z);r.style.setProperty('--lh',S.lh);
+function applySet(){setTimeout(function(){typeof tabH==='function'&&tabH()},50);var r=document.documentElement;r.style.setProperty('--z',S.z);r.style.setProperty('--lh',S.lh);
  if(S.th==='mist')r.removeAttribute('data-th');else r.setAttribute('data-th',S.th)}
 applySet();
 applySet();
@@ -404,7 +404,9 @@ function nextStation(){
  var order=[0,1,2,3,4,5,6,7,8,9,10,11,12],start=LAST==null?0:LAST;
  var cur=ST[start];if(stState(cur)<2)return cur;
  for(var k=1;k<=13;k++){var s=ST[order[(start+k)%13]];if(stState(s)<2)return s}return ST[start]}
-function stGrid(){return '<div class="stgrid">'+ST.map(function(s){return '<button type="button" data-go="#/站/'+s.id+'"><span class="no">'+(s.id+1)+'</span><span><b>'+esc(s.nm)+'</b><small>'+esc(s.sub)+'</small></span></button>'}).join('')+'</div>'}
+function stGrid(sm){return '<div class="stgrid'+(sm?' sm3':'')+'">'+ST.map(function(s){return '<button type="button" data-go="#/站/'+s.id+'"><span class="no">'+(s.id+1)+'</span><span><b>'+esc(s.nm)+'</b>'+(sm?'':'<small>'+esc(s.sub)+'</small>')+'</span></button>'}).join('')+'</div>'}
+function tabH(){var t=document.querySelector('nav.tabs');if(t&&t.offsetHeight)document.documentElement.style.setProperty('--tabh',t.offsetHeight+'px')}
+window.addEventListener('resize',tabH);window.addEventListener('load',tabH);setTimeout(tabH,300);
 function viewIsland(){
  var nx=nextStation();
  var h='<h1>百法島</h1><p class="mut">《大乘百法明門論》把一切法分成五類一百個，這座島就是整部論。點哪一區，就進那一站。</p>';
@@ -732,7 +734,7 @@ document.addEventListener('click',function(e){
  var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var el=$('#L-'+j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth'});return}
  var qa=e.target.closest('[data-qa]');if(qa){var bx=qa.closest('.quiz'),ok=qa.dataset.qa===bx.dataset.ans;$$('[data-qa]',bx).forEach(function(b){b.classList.toggle('pri',b===qa)});var r=$('.qr',bx);r.hidden=false;r.innerHTML=(ok?'<b>對。</b>':'<b>再想想。</b>正解是 '+esc(bx.dataset.ans)+'。')+esc(r.textContent.replace(/^(對。|再想想。正解是 [AB]。)/,''));return}
  var nb=e.target.closest('[data-note]');if(nb){var ta=nb.parentNode.querySelector('textarea'),v=ta.value.trim();if(!v){toast('先寫一點再存');return}var id=nb.getAttribute('data-note');(NOTES[id]=NOTES[id]||[]).push({t:Date.now(),txt:v});store.set('notes',NOTES);ta.value='';var p=document.createElement('p');p.className='sm';p.style.margin='2px 0';p.textContent=new Date().toLocaleDateString('zh-TW')+'　'+v;nb.parentNode.parentNode.insertBefore(p,nb.parentNode);toast('筆記存好了');return}
- var tb=e.target.closest('nav.tabs button');if(tb&&tb.dataset.t==='站'){openSheet('<h2 style="margin-top:0">十三站</h2>'+stGrid(),'十三站');return}if(tb){go({'島':'#/島','讀':'#/讀','查':'#/查','記':'#/記'}[tb.dataset.t]);return}
+ var tb=e.target.closest('nav.tabs button');if(tb&&tb.dataset.t==='站'){openSheet('<h2 style="margin-top:0">十三站</h2>'+stGrid(1),'十三站');return}if(tb){go({'島':'#/島','讀':'#/讀','查':'#/查','記':'#/記'}[tb.dataset.t]);return}
 });
 document.addEventListener('keydown',function(e){var dc=e.target.closest&&e.target.closest('g[data-card]');if(dc&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCard(dc.getAttribute('data-card'));return}
  var st=e.target.closest&&e.target.closest('.isl .rg');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('#/站/'+st.dataset.st)}
@@ -749,5 +751,6 @@ chk();document.addEventListener('visibilitychange',function(){if(!document.hidde
 if(MIGRATED)setTimeout(function(){toast('已把舊版的進度、筆記和紀錄搬過來（共 '+MIGRATED+' 項）')},800);
 route();
 })();
-</script></body>
+</script>
+</body>
 </html>
