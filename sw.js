@@ -1,4 +1,4 @@
-var C="ws-v2.1.2";
+var C="ws-v2.2.0";
 var F=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png","icons/logo.svg"];
 var O=["orig-compare.html","orig-layers.html"];
 function fill(){return caches.open(C).then(function(c){return Promise.all(F.concat(O).map(function(u){return c.match(u).then(function(m){return m||fetch(new Request(u,{cache:"reload"})).then(function(r){if(r.ok&&!r.redirected)return c.put(u,r)}).catch(function(){})})}))}).catch(function(){})}
